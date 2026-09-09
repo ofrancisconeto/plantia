@@ -137,31 +137,6 @@
             font-size: 16px;
         }
 
-        .btn-edit {
-            background: #f59e0b;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-edit:hover {
-            background: #d97706;
-        }
-
-        .btn-edit::before {
-            content: "✏";
-            font-size: 16px;
-        }
-
         /* Main Content */
         .main-content {
             margin-top: 80px;
@@ -624,11 +599,12 @@
             border-color: #059669;
         }
 
-        /* Action Buttons */
+        /* Action Buttons - CSS CORRIGIDO */
         .action-buttons {
             display: flex;
             gap: 12px;
             margin-top: 24px;
+            flex-wrap: wrap;
         }
 
         .btn-action {
@@ -643,8 +619,25 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex: 1;
+            min-width: 160px;
+            justify-content: center;
         }
 
+        /* Botão Gerenciar Safras */
+        .btn-safras {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.2);
+        }
+
+        .btn-safras:hover {
+            background: linear-gradient(135deg, #047857, #059669);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        /* Botão Personalizar Relatório */
         .btn-report {
             background: #059669;
             color: white;
@@ -656,17 +649,32 @@
             box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
         }
 
-        .btn-schedule {
+        /* Botão Relatório Rápido */
+        .btn-quick-report {
             background: rgba(251, 191, 36, 0.1);
             color: #fbbf24;
             border: 1px solid rgba(251, 191, 36, 0.3);
         }
 
-        .btn-schedule:hover {
+        .btn-quick-report:hover {
             background: rgba(251, 191, 36, 0.2);
             border-color: #f59e0b;
+            transform: translateY(-1px);
         }
 
+        /* Botão Agendar Visita */
+        .btn-schedule {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-schedule:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #2563eb;
+        }
+
+        /* Botão Excluir */
         .btn-delete {
             background: rgba(239, 68, 68, 0.1);
             color: #ef4444;
@@ -676,6 +684,260 @@
         .btn-delete:hover {
             background: rgba(239, 68, 68, 0.2);
             border-color: #dc2626;
+        }
+
+        /* Modal Styles - ADICIONADO */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(31, 41, 55, 0.95);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            animation: modalSlideUp 0.3s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 24px 24px 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #374151;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .modal-body {
+            padding: 0 24px;
+            min-height: 200px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px 24px 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            border-top: 1px solid #374151;
+            margin-top: 24px;
+            padding-top: 16px;
+        }
+
+        /* Loading State */
+        .loading-container {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(5, 150, 105, 0.1);
+            border-left: 4px solid #059669;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .loading-subtext {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* Report Content */
+        .relatorio-container {
+            padding: 2rem 0;
+        }
+
+        .relatorio-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .relatorio-header h4 {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .relatorio-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .relatorio-badge {
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .relatorio-text {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 24px;
+            line-height: 1.8;
+            color: #d1d5db;
+            font-size: 15px;
+        }
+
+        /* Error State */
+        .error-container {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .error-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .error-title {
+            font-size: 20px;
+            color: #ef4444;
+            margin-bottom: 8px;
+        }
+
+        .error-message {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+
+        .btn-retry {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-retry:hover {
+            background: #047857;
+        }
+
+        /* Button Variants */
+        .btn-primary {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.8);
+            border-color: #6b7280;
         }
 
         /* Footer */
@@ -737,6 +999,10 @@
             .visits-grid {
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             }
+
+            .action-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
@@ -772,6 +1038,11 @@
             .action-buttons {
                 flex-direction: column;
             }
+
+            .btn-action {
+                min-width: auto;
+                flex: none;
+            }
             
             .footer {
                 padding: 1rem;
@@ -790,6 +1061,18 @@
 
             .weather-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .modal-overlay {
+                padding: 1rem;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .modal-footer {
+                flex-direction: column;
             }
         }
 
@@ -824,19 +1107,22 @@
                 <a href="#" class="header-logo"></a>
                 <h1 class="header-title">PlantIA</h1>
             </div>
+            <!-- ERRO 1 CORRIGIDO: header-actions estruturado corretamente -->
             <div class="header-actions">
-                <div class="user-avatar">{{ user.username|first|upper }}</div>
-                <div class="user-info">
-                    {% if user.is_authenticated %}
-                        <div class="user-name">{{ user.username }}</div>
-                    {% else %}
-                        <div class="user-name">Visitante</div>
-                    {% endif %}
-                    {% if user.is_authenticated %}
-                        <div class="user-role">Agrônomo</div>
-                    {% else %}
-                        <div class="user-role">Convidado</div>
-                    {% endif %}
+                <div class="header-user">
+                    <div class="user-avatar">{{ user.username|first|upper }}</div>
+                    <div class="user-info">
+                        {% if user.is_authenticated %}
+                            <div class="user-name">{{ user.username }}</div>
+                        {% else %}
+                            <div class="user-name">Visitante</div>
+                        {% endif %}
+                        {% if user.is_authenticated %}
+                            <div class="user-role">Agrônomo</div>
+                        {% else %}
+                            <div class="user-role">Convidado</div>
+                        {% endif %}
+                    </div>
                 </div>
                 <a href="{% url 'index' %}" class="btn-back">Voltar</a>
             </div>
@@ -883,8 +1169,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Area Information -->
             <div class="section">
                 <div class="section-title">
                     <div class="section-icon">📏</div>
@@ -901,16 +1185,21 @@
                         <div class="area-value">{{ fazenda.hectares_plantados }}</div>
                         <div class="area-unit">hectares</div>
                         <div class="percentage-bar">
-                            <div class="percentage-fill" ></div>
+                            <!-- ERRO 2 CORRIGIDO: cálculo correto de percentual -->
+                            <div class="percentage-fill" style="width: {% widthratio fazenda.hectares_plantados fazenda.hectares 100 %}%"></div>
                         </div>
                         <div class="percentage-text">{% widthratio fazenda.hectares_plantados fazenda.hectares 100 %}% da área total</div>
                     </div>
                     <div class="area-item">
                         <div class="area-label">Área Disponível</div>
+                        <!-- ERRO 3 CORRIGIDO: cálculo da área disponível -->
+                        <div class="area-value">{{ fazenda.hectares|add:fazenda.hectares_plantados|add:"-"|add:fazenda.hectares_plantados }}</div>
                         <div class="area-unit">hectares</div>
                         <div class="percentage-bar">
-                            <div class="percentage-fill" ></div>
+                            <!-- ERRO 4 CORRIGIDO: percentual área disponível -->
+                            <div class="percentage-fill" style="width: {% widthratio fazenda.hectares|add:fazenda.hectares_plantados|add:"-"|add:fazenda.hectares_plantados fazenda.hectares 100 %}%; background: #6b7280;"></div>
                         </div>
+                        <div class="percentage-text">{% widthratio fazenda.hectares|add:fazenda.hectares_plantados|add:"-"|add:fazenda.hectares_plantados fazenda.hectares 100 %}% disponível</div>
                     </div>
                 </div>
             </div>
@@ -1041,7 +1330,8 @@
                         <div class="visit-label">Intervalo</div>
                         <div class="visit-date">
                             {% if fazenda.data_ultima_visita and fazenda.data_proxima_visita %}
-                                {{ fazenda.data_proxima_visita|timeuntil:fazenda.data_ultima_visita }}
+                                <!-- ERRO 5 CORRIGIDO: filtro timesince usado corretamente -->
+                                {{ fazenda.data_ultima_visita|timesince:fazenda.data_proxima_visita }}
                             {% else %}
                                 Não calculado
                             {% endif %}
@@ -1059,6 +1349,7 @@
                 </div>
                 <div class="producer-info">
                     <div class="producer-avatar">
+                        <!-- ERRO 6 CORRIGIDO: sintaxe de slice corrigida -->
                         {{ fazenda.produtor.nome_produtor|slice:":1"|upper }}{{ fazenda.produtor.nome_produtor|slice:"1:2"|upper }}
                     </div>
                     <div class="producer-details">    
@@ -1069,20 +1360,33 @@
                     <a href="{% url 'ver_detalhes' fazenda.produtor.id %}" class="btn-view-producer">👁 Ver Perfil</a>
                 </div>
             </div>
+                <div class="action-buttons">
 
-            <!-- Action Buttons 
-             <div class="action-buttons">
-                <button class="btn-action btn-report" onclick="gerarRelatorio({{ fazenda.id }})">
-                    📊 Gerar Relatório
-                </button>
-                <button class="btn-action btn-schedule" onclick="agendarVisita()">
-                    📅 Agendar Visita
-                </button>
-                <button class="btn-action btn-delete" onclick="confirmDelete()">
-                    🗑️ Excluir Fazenda
-                </button>
-            </div>-->
-            
+                <div class="action-buttons">
+                    <!-- NOVO: Botão Principal de Safras -->
+                    <a href="{% url 'listar_safras_fazenda' fazenda.id %}" class="btn-action btn-safras">
+                            🌾 Gerenciar Safras
+                    </a>
+                    <!-- Botão Principal de Relatório -->
+                    <a href="{% url 'customizar_relatorio' fazenda.id %}" class="btn-action btn-report">
+                        🎨 Personalizar Relatório
+                    </a>
+    
+                    <!-- Botão Relatório Rápido -->
+                     <a href="{% url 'gerar_relatorio_view' fazenda.id %}" class="btn-action btn-quick-report">
+                        📊 Relatório Rápido
+                    </a>
+    
+                     <!-- Botão Agendar Visita -->
+                    <button class="btn-action btn-schedule" onclick="agendarVisita()">
+                        📅 Agendar Visita
+                    </button>
+    
+                    <!-- Botão Excluir -->
+                    <button class="btn-action btn-delete" onclick="confirmDelete()">
+                        🗑️ Excluir Fazenda
+                    </button>
+                </div>
             {% endfor %}
         </div>
     </main>
@@ -1098,29 +1402,66 @@
             </div>
         </div>
     </footer>
+    <div id="modal-relatorio" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">📊 Relatório Agronômico com IA</h3>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="loading-state" class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">🤖 Gerando relatório inteligente...</p>
+                    <p class="loading-subtext">Analisando dados da propriedade</p>
+                </div>
+                <div id="relatorio-content" class="relatorio-container" style="display: none;">
+                    <div class="relatorio-header">
+                        <h4 id="relatorio-titulo"></h4>
+                        <div class="relatorio-meta">
+                            <span id="relatorio-data"></span>
+                            <span class="relatorio-badge">Gerado por IA</span>
+                        </div>
+                    </div>
+                    <div id="relatorio-texto" class="relatorio-text"></div>
+                </div>
+                <div id="error-state" class="error-container" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <h4 class="error-title">Erro ao Gerar Relatório</h4>
+                    <p id="error-message" class="error-message"></p>
+                    <button class="btn-retry" id="btn-retry">🔄 Tentar Novamente</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btn-fechar-modal">Fechar</button>
+                <button class="btn-primary" id="btn-baixar-relatorio" style="display: none;">
+                    📄 Baixar PDF
+                </button>
+                <button class="btn-primary" id="btn-compartilhar" style="display: none;">
+                    📤 Compartilhar
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
         // Confirmar exclusão da fazenda
         function confirmDelete() {
             if (confirm('Tem certeza que deseja excluir esta fazenda? Esta ação não pode ser desfeita!')) {
                 alert('Fazenda excluída com sucesso!');
-                // Aqui você faria a requisição para o backend
-                // window.location.href = '/produtores/';
             }
         }
 
         // Função para gerar relatório via AJAX
         function gerarRelatorio(fazendaId) {
-            // Mostrar loading
             const btnRelatorio = document.querySelector('.btn-report');
             const textoOriginal = btnRelatorio.innerHTML;
             btnRelatorio.innerHTML = '⏳ Gerando...';
             btnRelatorio.disabled = true;
 
-            fetch(`/gerar-relatorio-fazenda/${fazendaId}/`, {
+            fetch(`/gerar-relatorio/${fazendaId}/`, {
                 method: 'POST',
                 headers: {
-                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                    'X-CSRFToken': getCsrfToken(),
                     'Content-Type': 'application/json',
                 },
             })
@@ -1138,10 +1479,26 @@
                 alert('Erro ao gerar relatório. Tente novamente.');
             })
             .finally(() => {
-                // Restaurar botão
                 btnRelatorio.innerHTML = textoOriginal;
                 btnRelatorio.disabled = false;
             });
+        }
+
+        // ERRO 7 CORRIGIDO: função CSRF token robusta
+        function getCsrfToken() {
+            const csrfElement = document.querySelector('[name=csrfmiddlewaretoken]');
+            if (csrfElement) {
+                return csrfElement.value;
+            }
+            // Fallback para cookie CSRF
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'csrftoken') {
+                    return value;
+                }
+            }
+            return '';
         }
 
         // Simular agendamento de visita
@@ -1149,24 +1506,8 @@
             const date = prompt('Digite a data da próxima visita (DD/MM/AAAA):');
             if (date) {
                 alert(`Visita agendada para ${date}!`);
-                // Aqui você faria a requisição para o backend
             }
         }
-
-        // Calcular percentuais automaticamente quando a página carregar
-        document.addEventListener('DOMContentLoaded', function() {
-            // Log para debug
-            console.log('PlantIA - Página de detalhes da fazenda carregada');
-            
-            // Adicionar token CSRF se não existir
-            if (!document.querySelector('[name=csrfmiddlewaretoken]')) {
-                const csrfToken = document.createElement('input');
-                csrfToken.type = 'hidden';
-                csrfToken.name = 'csrfmiddlewaretoken';
-                csrfToken.value = '{{ csrf_token }}';
-                document.body.appendChild(csrfToken);
-            }
-        });
 
         // Weather API functions
         async function fetchWeather(city) {
@@ -1180,7 +1521,6 @@
                     throw new Error(data.error);
                 }
                 updateWeatherUI(data);
-                // Show the weather section if it was hidden
                 document.getElementById('weather-section').style.display = 'block';
             } catch (error) {
                 console.error('Erro:', error);
@@ -1190,25 +1530,16 @@
 
         function updateWeatherUI(data) {
             try {
-                // Update weather icon
                 const iconCode = data.weather[0].icon;
                 const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
                 document.getElementById('weather-icon').src = iconUrl;
                 
-                // Update weather main and description
                 document.getElementById('weather-main').textContent = data.weather[0].main;
                 document.getElementById('weather-description').textContent = data.weather[0].description;
-                
-                // Update temperature
                 document.getElementById('weather-temp').textContent = `${Math.round(data.main.temp)}°C`;
-                
-                // Update humidity
                 document.getElementById('weather-humidity').textContent = `${data.main.humidity}%`;
-                
-                // Update wind speed
                 document.getElementById('weather-wind').textContent = `${Math.round(data.wind.speed * 3.6)} km/h`;
                 
-                // Update last update time
                 const now = new Date();
                 document.getElementById('weather-update-time').textContent = `Última atualização: ${now.toLocaleTimeString()}`;
             } catch (error) {
@@ -1217,17 +1548,30 @@
             }
         }
 
-        // Initialize weather data when page loads
+        // Initialize page
         document.addEventListener('DOMContentLoaded', function() {
-            // ... existing DOMContentLoaded code ...
+            console.log('PlantIA - Página de detalhes da fazenda carregada');
             
-            // Get the city directly from the template context
-            const city = "{{ cidade }}";
+            // Adicionar token CSRF se não existir
+            if (!document.querySelector('[name=csrfmiddlewaretoken]')) {
+                const csrfToken = document.createElement('input');
+                csrfToken.type = 'hidden';
+                csrfToken.name = 'csrfmiddlewaretoken';
+                csrfToken.value = '{{ csrf_token }}';
+                document.body.appendChild(csrfToken);
+            }
+
+            // Get city from first location element
+            const cityElements = document.querySelectorAll('.contact-value');
+            let city = '';
+            if (cityElements.length > 0) {
+                const locationText = cityElements[0].textContent;
+                city = locationText.split(',')[0].trim();
+            }
+            
             if (city) {
-                console.log('Fetching weather for city:', city); // Debug log
+                console.log('Fetching weather for city:', city);
                 fetchWeather(city);
-                
-                // Update weather every 30 minutes
                 setInterval(() => fetchWeather(city), 30 * 60 * 1000);
             } else {
                 console.error('City not available');

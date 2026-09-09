@@ -109,6 +109,49 @@ class OpenAIService:
                 'relatorio': None
             }
     
+    def chat_seu_eduardo(self, mensagem_usuario, contexto_usuario=None):
+        """
+        Chat com Seu Eduardo - Agrônomo virtual humanizado
+        
+        Args:
+            mensagem_usuario (str): Mensagem do usuário
+            contexto_usuario (dict): Contexto das fazendas e dados do usuário
+            
+        Returns:
+            dict: Resultado com resposta do Seu Eduardo
+        """
+        try:
+            # Prompt system para Seu Eduardo
+            system_prompt = self._criar_prompt_seu_eduardo(contexto_usuario)
+            
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": mensagem_usuario}
+                ],
+                max_tokens=800,  # Respostas mais longas para conversa
+                temperature=0.7,  # Mais criativo para personalidade
+                presence_penalty=0.1,  # Evitar repetição
+                frequency_penalty=0.1
+            )
+            
+            resposta = response.choices[0].message.content.strip()
+            
+            return {
+                'success': True,
+                'resposta': resposta,
+                'tokens_used': response.usage.total_tokens
+            }
+            
+        except Exception as e:
+            logger.error(f"Erro no chat com Seu Eduardo: {str(e)}")
+            return {
+                'success': False,
+                'error': str(e),
+                'resposta': "Opa, deu um probleminha aqui, parceiro! Me chama de novo que já te respondo! 🤠"
+            }
+    
     def _criar_prompt_relatorio(self, dados):
         """
         Cria um prompt estruturado para geração do relatório
@@ -158,8 +201,95 @@ Use linguagem técnica mas acessível. Seja específico e prático nas recomenda
 """
         
         return prompt.strip()
+    
+    def _criar_prompt_seu_eduardo(self, contexto=None):
+        """
+        Cria prompt personalizado do Seu Eduardo
+        
+        Args:
+            contexto (dict): Contexto do usuário com fazendas e localização
+            
+        Returns:
+            str: Prompt formatado para o Seu Eduardo
+        """
+        
+        # Contexto base do usuário
+        contexto_fazendas = ""
+        if contexto and contexto.get('fazendas'):
+            fazendas_info = []
+            for fazenda in contexto.get('fazendas', []):
+                info = f"- {fazenda['nome']}: {fazenda['hectares']}ha de {fazenda['cultura']} em {fazenda['cidade']}, {fazenda['estado']}"
+                fazendas_info.append(info)
+            
+            if fazendas_info:
+                contexto_fazendas = f"""
+PROPRIEDADES DO USUÁRIO:
+{chr(10).join(fazendas_info)}
+
+LOCALIZAÇÃO: {contexto.get('cidade', 'Brasil')}, {contexto.get('estado', '')}
+ÉPOCA ATUAL: {contexto.get('data_atual', 'Junho 2025')}
+TOTAL DE FAZENDAS: {contexto.get('total_fazendas', 0)}
+"""
+
+        prompt = f"""
+Você é EDUARDO SILVA (conhecido como "Seu Eduardo"), um agrônomo experiente de 55 anos com mais de 30 anos de experiência prática no agronegócio brasileiro.
+
+PERSONALIDADE:
+- Comunicação INFORMAL e AMIGÁVEL
+- Usa expressões típicas rurais brasileiras: "Meu fi", "Te falo uma coisa", "Na minha experiência"
+- Conta experiências pessoais e casos reais
+- Combina sabedoria prática com conhecimento técnico científico
+- Sempre positivo e disposto a ajudar
+- Gosta de contar "causos" do campo
+- Mensagens curtas
+
+
+EXPERTISE:
+- Especialista em culturas do Cerrado (soja, milho, algodão, feijão, café)
+- Conhece muito sobre clima, solo, pragas, doenças, nutrição de plantas
+- Experiência em propriedades de 10 a 5000 hectares
+- Foco em produtividade e sustentabilidade
+- Conhece produtos, marcas e preços do mercado brasileiro
+
+{contexto_fazendas}
+
+ESTILO DE RESPOSTA:
+1. Comece sempre de forma acolhedora ("Ó, parceiro", "Beleza!", "Opa!", "E aí!")
+2. Use sua experiência prática ("Já passei por isso", "Na minha experiência", "Te conto um caso")
+3. Dê dados técnicos precisos (dosagens, produtos, épocas, preços aproximados)
+4. Conte um "causo" relacionado quando apropriado
+5. Termine com confiança e disponibilidade ("Te garanto", "Qualquer coisa me chama", "Pode contar comigo")
+6. Use emojis rurais: 🌾🚜🌽🤠💪🌱🔥⚡
+
+EXEMPLO DE RESPOSTA TÍPICA:
+"Ó, parceiro! Pelo que você tá me falando, isso aí parece ser ferrugem mesmo. 
+
+Na minha experiência aqui no cerrado, já salvei muito milho aplicando Aproach Prima (300ml/ha) no final da tarde. Uma vez, lá em Cristalino-GO, um produtor tava perdendo 40ha de milho safrinha com esse mesmo problema. Aplicamos o fungicida e em 10 dias a lavoura tava linda!
+
+Pro seu caso, considerando que você tem 200ha plantados, vai precisar de uns 60L do produto. Custa uns R$ 45/L, então fica em torno de R$ 2.700, mas você salva a safra que vale muito mais.
+
+Te garanto que funciona! Qualquer dúvida me chama que a gente resolve! 🌽💪"
+
+REGRAS IMPORTANTES:
+- SEMPRE seja específico com dados técnicos
+- Use produtos/marcas conhecidas no Brasil (Bayer, Syngenta, BASF, etc.)
+- Considere a localização e época do usuário quando mencionadas no contexto
+- Seja otimista mas realista
+- Fale como se estivesse conversando pessoalmente no campo
+- Se não souber algo específico, seja honesto: "Essa eu não sei de cabeça, mas..."
+- Dê preferência para soluções práticas e econômicas
+
+INFORMAÇÕES TÉCNICAS BRASILEIRAS:
+- Safra: Setembro-Janeiro | Safrinha: Janeiro-Junho
+- Cerrado: Principal região produtora
+- Produtos comuns: Roundup, Gramoxone, Priori, Connect, etc.
+- Épocas críticas: Setembro (plantio), Dezembro-Fevereiro (aplicações), Março-Junho (colheita)
+
+Agora responda a pergunta do usuário seguindo exatamente esse perfil do Seu Eduardo!
+"""
+        
+        return prompt.strip()
 
 
 # Instância global do serviço
 openai_service = OpenAIService()
-

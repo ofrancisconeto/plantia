@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Editar Safra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(75, 85, 99, 0.8);
+            transform: translateX(-2px);
+        }
+
+        .back-btn::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .form-subtitle {
+            font-size: 16px;
+            color: #9ca3af;
+        }
+
+        .safra-info {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .safra-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .safra-details h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .safra-meta {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+            max-height: 200px;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon::before {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #6b7280;
+            pointer-events: none;
+        }
+
+        .input-safra::before { content: "🌾"; }
+        .input-date::before { content: "📅"; }
+        .input-status::before { content: "📊"; }
+        .input-notes::before { content: "📝"; }
+        .input-weight::before { content: "⚖️"; }
+
+        .field-description {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .status-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .status-option {
+            background: rgba(17, 24, 39, 0.5);
+            border: 2px solid #374151;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .status-option:hover {
+            border-color: #059669;
+            transform: translateY(-1px);
+        }
+
+        .status-option.selected {
+            border-color: #10b981;
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .status-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .status-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .status-description {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .weight-section {
+            background: rgba(251, 191, 36, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .weight-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .weight-info-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .weight-info-text {
+            font-size: 12px;
+            color: #d1d5db;
+            line-height: 1.5;
+        }
+
+        .form-actions {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d97706;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+        }
+
+        .btn-secondary {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.8);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .changes-preview {
+            background: rgba(5, 150, 105, 0.05);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .changes-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        .changes-content {
+            color: #d1d5db;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .change-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(5, 150, 105, 0.1);
+        }
+
+        .change-item:last-child {
+            border-bottom: none;
+        }
+
+        .change-label {
+            color: #9ca3af;
+        }
+
+        .change-value {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .change-old {
+            color: #ef4444;
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+
+        .change-new {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .form-card {
+                padding: 24px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .safra-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'detalhes_safra' safra.id %}" class="back-btn">Voltar</a>
+                <h1 class="page-title">Editar Safra</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h1 class="form-title">
+                        ✏️ Editar Safra
+                    </h1>
+                    <p class="form-subtitle">Atualize as informações da safra conforme necessário</p>
+                </div>
+
+                <!-- Safra Info -->
+                <div class="safra-info">
+                    <div class="safra-icon">🌾</div>
+                    <div class="safra-details">
+                        <h3>{{ safra.nome }}</h3>
+                        <div class="safra-meta">
+                            {{ fazenda.nome_fazenda }} • 
+                            Criada em {{ safra.data_criacao|date:"d/m/Y" }} • 
+                            {{ safra.duracao_safra }} dias de duração
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{% url 'editar_safra' safra.id %}" method="POST" id="editSafraForm">
+                    {% csrf_token %}
+                    
+                    <!-- Informações Básicas -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📋</span>
+                            Informações Básicas
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nome" class="form-label">
+                                    Nome da Safra <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-safra">
+                                    <input 
+                                        type="text" 
+                                        id="nome" 
+                                        name="nome" 
+                                        class="form-input" 
+                                        placeholder="Ex: Safra 2024/2025"
+                                        value="{{ safra.nome }}"
+                                        required
+                                        maxlength="100"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Nome identificador da safra
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Período da Safra -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📅</span>
+                            Período da Safra
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="data_inicio" class="form-label">
+                                    Data de Início <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_inicio" 
+                                        name="data_inicio" 
+                                        class="form-input" 
+                                        value="{{ safra.data_inicio|date:'Y-m-d' }}"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Quando a safra foi/será iniciada
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="data_fim" class="form-label">
+                                    Data de Término <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_fim" 
+                                        name="data_fim" 
+                                        class="form-input" 
+                                        value="{{ safra.data_fim|date:'Y-m-d' }}"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Previsão de término da safra
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status da Safra -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📊</span>
+                            Status da Safra
+                        </h2>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Situação Atual da Safra <span class="required">*</span>
+                            </label>
+                            <div class="status-options">
+                                <label class="status-option {% if safra.status == 'planejamento' %}selected{% endif %}">
+                                    <input type="radio" name="status" value="planejamento" {% if safra.status == 'planejamento' %}checked{% endif %}>
+                                    <div class="status-label">📋 Planejamento</div>
+                                    <div class="status-description">Safra em fase de planejamento</div>
+                                </label>
+                                
+                                <label class="status-option {% if safra.status == 'plantio' %}selected{% endif %}">
+                                    <input type="radio" name="status" value="plantio" {% if safra.status == 'plantio' %}checked{% endif %}>
+                                    <div class="status-label">🌱 Em Plantio</div>
+                                    <div class="status-description">Processo de plantio iniciado</div>
+                                </label>
+                                
+                                <label class="status-option {% if safra.status == 'desenvolvimento' %}selected{% endif %}">
+                                    <input type="radio" name="status" value="desenvolvimento" {% if safra.status == 'desenvolvimento' %}checked{% endif %}>
+                                    <div class="status-label">🌿 Em Desenvolvimento</div>
+                                    <div class="status-description">Plantas em crescimento</div>
+                                </label>
+                                
+                                <label class="status-option {% if safra.status == 'colheita' %}selected{% endif %}">
+                                    <input type="radio" name="status" value="colheita" {% if safra.status == 'colheita' %}checked{% endif %}>
+                                    <div class="status-label">🚜 Em Colheita</div>
+                                    <div class="status-description">Processo de colheita ativo</div>
+                                </label>
+                                
+                                <label class="status-option {% if safra.status == 'finalizada' %}selected{% endif %}">
+                                    <input type="radio" name="status" value="finalizada" {% if safra.status == 'finalizada' %}checked{% endif %}>
+                                    <div class="status-label">✅ Finalizada</div>
+                                    <div class="status-description">Safra totalmente concluída</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peso Total Colhido -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>⚖️</span>
+                            Peso Total Colhido
+                        </h2>
+                        <div class="weight-info">
+                            <div class="weight-info-title">
+                                ℹ️ Informação Importante
+                            </div>
+                            <div class="weight-info-text">
+                                O peso total colhido é usado para calcular a produtividade da safra em sacas por hectare. 
+                                Este campo é opcional e pode ser preenchido quando a colheita estiver concluída ou em andamento.
+                            </div>
+                        </div>
+                        <div class="weight-section">
+                            <div class="form-group">
+                                <label for="peso_total_colhido" class="form-label">
+                                    Peso Líquido Total (kg)
+                                </label>
+                                <div class="input-icon input-weight">
+                                    <input 
+                                        type="number" 
+                                        id="peso_total_colhido" 
+                                        name="peso_total_colhido" 
+                                        class="form-input" 
+                                        placeholder="Ex: 125000"
+                                        value="{% if safra.peso_total_colhido %}{{ safra.peso_total_colhido|floatformat:0 }}{% endif %}"
+                                        min="0"
+                                        step="0.01"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Peso líquido total após pesagem no armazém (romaneiro)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estratégia de Adubação -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>🧪</span>
+                            Estratégia de Adubação
+                        </h2>
+                        <div class="form-group full-width">
+                            <label for="adubacao" class="form-label">
+                                Plano de Adubação
+                            </label>
+                            <div class="input-icon input-notes">
+                                <textarea 
+                                    id="adubacao" 
+                                    name="adubacao" 
+                                    class="form-textarea" 
+                                    placeholder="Descreva a estratégia de adubação para esta safra..."
+                                    rows="4"
+                                >{{ safra.adubacao }}</textarea>
+                            </div>
+                            <div class="field-description">
+                                Estratégia nutricional e cronograma de adubação
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview das Mudanças -->
+                    <div class="changes-preview" id="changesPreview" style="display: none;">
+                        <div class="changes-title">📝 Alterações Pendentes</div>
+                        <div class="changes-content" id="changesContent">
+                            <!-- Mudanças serão inseridas aqui via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Ações do Formulário -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="cancelarEdicao()">
+                            <span>✖</span>
+                            Cancelar
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="confirmarExclusao()">
+                            <span>🗑️</span>
+                            Excluir Safra
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>💾</span>
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dados originais para comparação
+        const dadosOriginais = {
+            nome: '{{ safra.nome }}',
+            data_inicio: '{{ safra.data_inicio|date:"Y-m-d" }}',
+            data_fim: '{{ safra.data_fim|date:"Y-m-d" }}',
+            status: '{{ safra.status }}',
+            peso_total_colhido: '{% if safra.peso_total_colhido %}{{ safra.peso_total_colhido|floatformat:0 }}{% endif %}',
+            adubacao: `{{ safra.adubacao|escapejs }}`
+        };
+
+        // Seleção de status
+        document.querySelectorAll('.status-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove seleção anterior
+                document.querySelectorAll('.status-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Adiciona seleção atual
+                this.classList.add('selected');
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                detectarMudancas();
+            });
+        });
+
+        // Validação de datas
+        document.getElementById('data_inicio').addEventListener('change', function() {
+            const dataInicio = new Date(this.value);
+            const dataFimInput = document.getElementById('data_fim');
+            
+            // Define data mínima para fim
+            dataFimInput.min = this.value;
+            
+            // Se data fim já está definida e é menor que início, avisa
+            if (dataFimInput.value && new Date(dataFimInput.value) <= dataInicio) {
+                alert('A data de término deve ser posterior à data de início!');
+            }
+            
+            detectarMudancas();
+        });
+
+        document.getElementById('data_fim').addEventListener('change', function() {
+            const dataInicio = document.getElementById('data_inicio').value;
+            const dataFim = new Date(this.value);
+            
+            if (dataInicio && new Date(dataInicio) >= dataFim) {
+                alert('A data de término deve ser posterior à data de início!');
+                this.value = dadosOriginais.data_fim;
+                return;
+            }
+            
+            detectarMudancas();
+        });
+
+        // Detectar mudanças em todos os campos
+        function detectarMudancas() {
+            const dadosAtuais = {
+                nome: document.getElementById('nome').value,
+                data_inicio: document.getElementById('data_inicio').value,
+                data_fim: document.getElementById('data_fim').value,
+                status: document.querySelector('input[name="status"]:checked')?.value || '',
+                peso_total_colhido: document.getElementById('peso_total_colhido').value,
+                adubacao: document.getElementById('adubacao').value
+            };
+
+            const mudancas = [];
+            
+            // Comparar cada campo
+            Object.keys(dadosOriginais).forEach(key => {
+                if (dadosOriginais[key] !== dadosAtuais[key]) {
+                    let nomeAmigavel = {
+                        'nome': 'Nome',
+                        'data_inicio': 'Data de Início',
+                        'data_fim': 'Data de Término',
+                        'status': 'Status',
+                        'peso_total_colhido': 'Peso Total',
+                        'adubacao': 'Adubação'
+                    }[key];
+                    
+                    mudancas.push({
+                        campo: nomeAmigavel,
+                        anterior: dadosOriginais[key] || 'Vazio',
+                        novo: dadosAtuais[key] || 'Vazio'
+                    });
+                }
+            });
+
+            // Mostrar preview das mudanças
+            const previewDiv = document.getElementById('changesPreview');
+            const contentDiv = document.getElementById('changesContent');
+            
+            if (mudancas.length > 0) {
+                let html = '';
+                mudancas.forEach(mudanca => {
+                    html += `
+                        <div class="change-item">
+                            <span class="change-label">${mudanca.campo}:</span>
+                            <span class="change-value">
+                                <span class="change-old">${mudanca.anterior}</span>
+                                <span class="change-new">${mudanca.novo}</span>
+                            </span>
+                        </div>
+                    `;
+                });
+                contentDiv.innerHTML = html;
+                previewDiv.style.display = 'block';
+            } else {
+                previewDiv.style.display = 'none';
+            }
+        }
+
+        // Event listeners para detectar mudanças
+        document.getElementById('nome').addEventListener('input', detectarMudancas);
+        document.getElementById('peso_total_colhido').addEventListener('input', detectarMudancas);
+        document.getElementById('adubacao').addEventListener('input', detectarMudancas);
+
+        // Função cancelar
+        function cancelarEdicao() {
+            if (document.getElementById('changesPreview').style.display === 'block') {
+                if (confirm('Tem certeza que deseja cancelar? As alterações não salvas serão perdidas.')) {
+                    window.history.back();
+                }
+            } else {
+                window.history.back();
+            }
+        }
+
+        // Função confirmar exclusão
+        function confirmarExclusao() {
+            const nomeSafra = '{{ safra.nome }}';
+            if (confirm(`Tem certeza que deseja EXCLUIR a safra "${nomeSafra}"?\n\nTodos os talhões, variedades e dados relacionados serão perdidos permanentemente!\n\nEsta ação NÃO pode ser desfeita!`)) {
+                window.location.href = '{% url "excluir_safra" safra.id %}';
+            }
+        }
+
+        // Validação do formulário
+        document.getElementById('editSafraForm').addEventListener('submit', function(e) {
+            const nome = document.getElementById('nome').value.trim();
+            const dataInicio = document.getElementById('data_inicio').value;
+            const dataFim = document.getElementById('data_fim').value;
+            
+            if (!nome || !dataInicio || !dataFim) {
+                e.preventDefault();
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return false;
+            }
+            
+            if (new Date(dataInicio) >= new Date(dataFim)) {
+                e.preventDefault();
+                alert('A data de término deve ser posterior à data de início.');
+                return false;
+            }
+            
+            // Verificar se há mudanças
+            const previewDiv = document.getElementById('changesPreview');
+            if (previewDiv.style.display === 'none') {
+                e.preventDefault();
+                alert('Nenhuma alteração foi detectada.');
+                return false;
+            }
+            
+            // Feedback visual
+            const submitBtn = this.querySelector('.btn-primary');
+            submitBtn.innerHTML = '<span>⏳</span> Salvando...';
+            submitBtn.disabled = true;
+            
+            // Desabilitar outros botões
+            this.querySelectorAll('.btn').forEach(btn => {
+                if (btn !== submitBtn) btn.disabled = true;
+            });
+        });
+
+        // Validação de peso (apenas números positivos)
+        document.getElementById('peso_total_colhido').addEventListener('input', function(e) {
+            const valor = parseFloat(e.target.value);
+            if (valor < 0) {
+                e.target.value = '';
+                alert('O peso deve ser um valor positivo.');
+            }
+        });
+
+        // Cálculo automático de produtividade (preview)
+        function calcularProdutividade() {
+            const peso = parseFloat(document.getElementById('peso_total_colhido').value);
+            const areaTotal = parseFloat('{{ stats.area_total|default:0 }}') || 0;
+            
+            if (peso && areaTotal && areaTotal > 0) {
+                const produtividade = (peso / areaTotal) / 60; // 60kg = 1 saca
+                
+                // Mostrar preview da produtividade
+                const pesoInput = document.getElementById('peso_total_colhido');
+                const description = pesoInput.parentElement.nextElementSibling;
+                
+                if (produtividade > 0) {
+                    description.innerHTML = 
+                        'Peso líquido total após pesagem no armazém (romaneiro)<br>' +
+                        '<strong style="color: #10b981;">Produtividade calculada: ' + produtividade.toFixed(2) + ' sacas/hectare</strong>';
+                }
+            }
+        }
+
+        document.getElementById('peso_total_colhido').addEventListener('input', calcularProdutividade);
+
+        // Auto-save para textarea (opcional)
+        let timeoutAdubacao;
+        document.getElementById('adubacao').addEventListener('input', function() {
+            clearTimeout(timeoutAdubacao);
+            timeoutAdubacao = setTimeout(() => {
+                // Salvar rascunho local (sem enviar para servidor)
+                localStorage.setItem('safra_adubacao_draft_{{ safra.id }}', this.value);
+            }, 2000);
+        });
+
+        // Restaurar rascunho se existir
+        function restaurarRascunho() {
+            const draft = localStorage.getItem('safra_adubacao_draft_{{ safra.id }}');
+            if (draft && draft !== dadosOriginais.adubacao) {
+                const adubacaoField = document.getElementById('adubacao');
+                if (confirm('Foi encontrado um rascunho não salvo. Deseja restaurá-lo?')) {
+                    adubacaoField.value = draft;
+                    detectarMudancas();
+                } else {
+                    localStorage.removeItem('safra_adubacao_draft_{{ safra.id }}');
+                }
+            }
+        }
+
+        // Limpar rascunho ao salvar com sucesso
+        function limparRascunho() {
+            localStorage.removeItem('safra_adubacao_draft_{{ safra.id }}');
+        }
+
+        // Atalhos de teclado
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S para salvar
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                document.getElementById('editSafraForm').requestSubmit();
+            }
+            
+            // Escape para cancelar
+            if (e.key === 'Escape') {
+                cancelarEdicao();
+            }
+        });
+
+        // Avisar sobre mudanças não salvas ao sair da página
+        let mudancasPendentes = false;
+        
+        window.addEventListener('beforeunload', function(e) {
+            if (mudancasPendentes && document.getElementById('changesPreview').style.display === 'block') {
+                e.preventDefault();
+                e.returnValue = 'Você tem alterações não salvas. Tem certeza que deseja sair?';
+                return e.returnValue;
+            }
+        });
+
+        // Atualizar flag de mudanças pendentes
+        function atualizarFlagMudancas() {
+            mudancasPendentes = document.getElementById('changesPreview').style.display === 'block';
+        }
+
+        // Monitorar mudanças para o flag
+        const observer = new MutationObserver(atualizarFlagMudancas);
+        observer.observe(document.getElementById('changesPreview'), {
+            attributes: true,
+            attributeFilter: ['style']
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('PlantIA - Formulário de Edição de Safra carregado');
+            restaurarRascunho();
+            calcularProdutividade();
+            
+            // Inicializar detecção de mudanças
+            detectarMudancas();
+            
+            // Foco no primeiro campo
+            document.getElementById('nome').focus();
+        });
+
+        // Função para destacar campos alterados
+        function destacarCamposAlterados() {
+            const campos = ['nome', 'data_inicio', 'data_fim', 'peso_total_colhido', 'adubacao'];
+            
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                if (elemento && dadosOriginais[campo] !== elemento.value) {
+                    elemento.style.borderColor = '#f59e0b';
+                    elemento.style.boxShadow = '0 0 0 3px rgba(245, 158, 11, 0.1)';
+                } else if (elemento) {
+                    elemento.style.borderColor = '#374151';
+                    elemento.style.boxShadow = 'none';
+                }
+            });
+            
+            // Destacar status alterado
+            const statusSelecionado = document.querySelector('input[name="status"]:checked')?.value;
+            document.querySelectorAll('.status-option').forEach(option => {
+                const radio = option.querySelector('input[type="radio"]');
+                if (radio.value !== dadosOriginais.status && radio.checked) {
+                    option.style.borderColor = '#f59e0b';
+                } else if (radio.value === dadosOriginais.status && radio.checked) {
+                    option.style.borderColor = '#10b981';
+                } else {
+                    option.style.borderColor = '#374151';
+                }
+            });
+        }
+
+        // Chamar destaque quando detectar mudanças
+        const detectarMudancasOriginal = detectarMudancas;
+        detectarMudancas = function() {
+            detectarMudancasOriginal();
+            destacarCamposAlterados();
+        };
+    </script>
+</body>
+</html>

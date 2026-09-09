@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Relatório {{ fazenda.nome_fazenda }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(75, 85, 99, 0.8);
+            transform: translateX(-2px);
+        }
+
+        .back-btn::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-download {
+            background: #059669;
+            color: white;
+            border: none;
+        }
+
+        .btn-download:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .btn-refresh {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-refresh:hover {
+            background: rgba(251, 191, 36, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            margin-bottom: 40px;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .status-novo {
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .status-cache {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        /* Relatório Header */
+        .relatorio-header {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .relatorio-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .relatorio-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .meta-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Relatório Content */
+        .relatorio-content {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .relatorio-text {
+            color: #ffffff;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .relatorio-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #10b981;
+            margin: 32px 0 16px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .relatorio-text h1:first-child {
+            margin-top: 0;
+        }
+
+        .relatorio-text h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #10b981;
+            margin: 24px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .relatorio-text h2::before {
+            content: "▶";
+            color: #059669;
+            font-size: 14px;
+        }
+
+        .relatorio-text h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 20px 0 10px 0;
+        }
+
+        .relatorio-text p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .relatorio-text ul, .relatorio-text ol {
+            margin: 16px 0 16px 20px;
+        }
+
+        .relatorio-text li {
+            margin-bottom: 8px;
+            color: #d1d5db;
+        }
+
+        .relatorio-text strong {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .relatorio-text em {
+            color: #fbbf24;
+            font-style: normal;
+        }
+
+        /* Footer Info */
+        .footer-info {
+            margin-top: 32px;
+            padding: 24px;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .footer-info h4 {
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        .footer-info p {
+            color: #9ca3af;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .tokens-info {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .relatorio-header,
+            .relatorio-content {
+                padding: 20px;
+            }
+
+            .relatorio-title {
+                font-size: 24px;
+            }
+
+            .relatorio-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            .btn-pdf {
+                background: #dc2626;
+                color: white;
+            }
+
+            .btn-pdf:hover {
+                background: #b91c1c;
+                transform: translateY(-1px);
+            }
+
+            .btn-html {
+                background: #2563eb;
+                color: white;
+            }
+
+            .btn-html:hover {
+                background: #1d4ed8;
+                transform: translateY(-1px);
+            }
+
+            .btn-customize {
+                background: #7c3aed;
+                color: white;
+            }
+
+            .btn-customize:hover {
+                background: #6d28d9;
+                transform: translateY(-1px);
+            }
+
+            .btn-refresh {
+                background: rgba(251, 191, 36, 0.1);
+                color: #fbbf24;
+                border: 1px solid rgba(251, 191, 36, 0.3);
+            }
+
+            .btn-refresh:hover {
+                background: rgba(251, 191, 36, 0.2);
+                border-color: #f59e0b;
+            }
+
+            @media (max-width: 768px) {
+                .header-actions {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 8px;
+                }
+    
+                .btn-action {
+                    font-size: 12px;
+                    padding: 6px 12px;
+                }
+            }              
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-actions">
+             <!-- Download PDF -->
+            <a href="{% url 'download_relatorio_pdf' fazenda.id %}?tipo={{ tipo_relatorio }}&foco={{ foco }}&tom={{ tom }}" class="btn-action btn-pdf">
+                📄 Download PDF
+            </a>
+    
+            <!-- Download HTML -->
+            <a href="{% url 'download_relatorio' fazenda.id %}?tipo={{ tipo_relatorio }}&foco={{ foco }}&tom={{ tom }}" class="btn-action btn-html">
+                🌐 Download HTML
+            </a>
+    
+            <!-- Personalizar -->
+            <a href="{% url 'customizar_relatorio' fazenda.id %}" class="btn-action btn-customize">
+                🎨 Personalizar
+            </a>
+    
+            <!-- Gerar Novo -->
+            <a href="{% url 'gerar_relatorio_view' fazenda.id %}?forcar=true&tipo={{ tipo_relatorio }}&foco={{ foco }}&tom={{ tom }}" class="btn-action btn-refresh">
+                 🔄 Gerar Novo
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Status -->
+            {% if status == 'novo' %}
+                <div class="status-badge status-novo">
+                    ✨ Relatório gerado com IA
+                </div>
+            {% else %}
+                <div class="status-badge status-cache">
+                    📋 Relatório salvo (últimas 24h)
+                </div>
+            {% endif %}
+
+            <!-- Relatório Header -->
+            <div class="relatorio-header">
+                <h1 class="relatorio-title">
+                    🌿 {{ fazenda.nome_fazenda }}
+                </h1>
+                <p style="color: #9ca3af; font-size: 16px;">
+                    Relatório Gerado
+                </p>
+
+                <div class="relatorio-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Gerado em</div>
+                        <div class="meta-value">{{ data_geracao }}</div>          
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Área Total</div>
+                        <div class="meta-value">{{ dados_fazenda.hectares }} hectares</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Área Plantada</div>
+                        <div class="meta-value">{{ dados_fazenda.hectares_plantados }} hectares</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Cultura Principal</div>
+                        <div class="meta-value">{{ dados_fazenda.cultura_principal }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Localização</div>
+                        <div class="meta-value">{{ dados_fazenda.cidade }}, {{ dados_fazenda.estado }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Aproveitamento</div>
+                        <div class="meta-value">{{ dados_fazenda.percentual_aproveitamento }}%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relatório Content -->
+            <div class="relatorio-content">
+                <div class="relatorio-text">
+                    {{ relatorio|linebreaks }}
+                </div>
+
+                <!-- Footer Info -->
+                <div class="footer-info">
+                    <h4>📊 Informações do Relatório</h4>
+                    <p><strong>Sistema:</strong> PlantIA - Gestão Agrícola Inteligente</p>
+                    <p><strong>Fazenda:</strong> {{ fazenda.nome_fazenda }}</p>
+                    <p><strong>Produtor:</strong> {{ fazenda.produtor.nome_produtor }}</p>
+                    <p><strong>Data de Geração:</strong> {{ data_geracao }}</p>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

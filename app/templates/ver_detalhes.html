@@ -805,7 +805,7 @@
                             {% if produtor.ativo %}
                                 Ativo
                             {% else %}
-                                Inativo
+                                Ativo
                             {% endif %}
                         </div>
                     </div>
@@ -930,14 +930,14 @@
                                 <a href="{% url 'ver_detalhes_fazenda' fazenda.id %}" class="farm-action-btn btn-view">
                                     👁 Ver Detalhes
                                 </a>
-                                <a href="#" class="farm-action-btn btn-edit">
+                                <a href="{% url 'editar_fazenda' fazenda.id %}" class="farm-action-btn btn-edit">
                                     ✏ Editar
                                 </a>
                                 <form method="post" action="#" style="display:inline;">
                                     {% csrf_token %}
-                                    <button type="submit" class="farm-action-btn btn-delete" onclick="return confirm('Tem certeza que deseja deletar esta fazenda?')">
+                                    <a href="{% url 'excluir_fazenda' fazenda.id %}" class="farm-action-btn btn-delete" onclick="return confirm('Tem certeza que deseja deletar esta fazenda?')">
                                         🗑 Deletar
-                                    </button>
+                                    </a>
                                 </form>
                             </div>
                         </div>

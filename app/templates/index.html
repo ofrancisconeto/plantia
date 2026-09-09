@@ -187,6 +187,138 @@
             font-size: 16px;
         }
 
+        /* Eduardo Chat Card */
+        .eduardo-chat-card {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.05));
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .eduardo-chat-card:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(5, 150, 105, 0.2);
+        }
+
+        .eduardo-chat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #059669, #10b981, #059669);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .eduardo-card-content {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .eduardo-card-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .eduardo-card-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 4px 16px rgba(139, 69, 19, 0.3);
+            flex-shrink: 0;
+        }
+
+        .eduardo-card-info {
+            flex: 1;
+        }
+
+        .eduardo-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .eduardo-card-subtitle {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .eduardo-card-description {
+            font-size: 15px;
+            color: #d1d5db;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .eduardo-card-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-chat-eduardo {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3);
+            white-space: nowrap;
+        }
+
+        .btn-chat-eduardo:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 24px rgba(5, 150, 105, 0.4);
+            background: linear-gradient(135deg, #047857, #059669);
+        }
+
+        .eduardo-card-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .stat-item {
+            font-size: 12px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         /* Producer Card */
         .producers-grid {
             display: grid;
@@ -497,7 +629,7 @@
             color: #10b981;
         }
 
-        /* Responsive */
+        /* Responsive Adjustments */
         @media (max-width: 768px) {
             .header {
                 padding: 1rem;
@@ -529,6 +661,43 @@
                 flex-direction: column;
                 gap: 12px;
                 text-align: center;
+            }
+
+            /* Eduardo Card Mobile */
+            .eduardo-card-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .eduardo-card-left {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+            
+            .eduardo-card-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+            
+            .eduardo-card-title {
+                font-size: 20px;
+            }
+            
+            .eduardo-card-description {
+                font-size: 14px;
+            }
+            
+            .btn-chat-eduardo {
+                padding: 14px 28px;
+                font-size: 15px;
+            }
+            
+            .eduardo-card-stats {
+                flex-direction: row;
+                gap: 16px;
             }
         }
     </style>
@@ -572,6 +741,33 @@
                 </div>
                 <a href="{% url 'adicionar_produtor' %}" class="add-producer-btn">Adicionar Produtor</a>
             </div>
+
+            <div class="eduardo-chat-card">
+                <div class="eduardo-card-content">
+                    <div class="eduardo-card-left">
+                        <div class="eduardo-card-avatar">🤠</div>
+                            <div class="eduardo-card-info">
+                                <h3 class="eduardo-card-title">Converse com Seu Eduardo</h3>
+                                <p class="eduardo-card-subtitle">Agrônomo especialista • 30+ anos de experiência</p>
+                                <p class="eduardo-card-description">
+                                    "Oi! Sou o Eduardo, estou aqui para te ajudar com qualquer dúvida sobre agricultura. 
+                                    Pode perguntar sobre suas fazendas, culturas, pragas, época de plantio... 
+                                    vamos resolver juntos! 🌱"
+                                </p>
+                            </div>
+                    </div>
+                        <div class="eduardo-card-actions">
+                            <a href="{% url 'chat_seu_eduardo' %}" class="btn-chat-eduardo">
+                                💬 Iniciar Conversa
+                            </a>
+                    <div class="eduardo-card-stats">
+                        <span class="stat-item">🟢 Online agora</span>
+                        <span class="stat-item">⚡ Resposta rápida</span>
+                    </div>
+                        </div>
+                </div>
+            </div>
+            
 
             {% if dados %}
                 <div class="producers-grid">

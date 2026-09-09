@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Customizar Relatório</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(75, 85, 99, 0.8);
+        }
+
+        .back-btn::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            min-height: calc(100vh - 80px);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-subtitle {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .option-card {
+            background: rgba(17, 24, 39, 0.5);
+            border: 2px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option-card:hover {
+            border-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            border-color: #10b981;
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .option-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-description {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+
+        .preview-section {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .preview-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        .preview-text {
+            color: #d1d5db;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .form-card {
+                padding: 24px;
+            }
+            
+            .option-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'ver_detalhes_fazenda' fazenda.id %}" class="back-btn">Voltar</a>
+            <h1 style="font-size: 20px; font-weight: 700; color: #ffffff;">Customizar Relatório</h1>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <h1 class="page-title">
+                    🎨 Personalizar Relatório
+                </h1>
+                <p class="page-subtitle">
+                    Configure como você quer que o relatório seja gerado para {{ fazenda.nome_fazenda }}
+                </p>
+
+                <form id="customizationForm" method="GET" action="{% url 'gerar_relatorio_view' fazenda.id %}">
+                    
+                    <!-- Tipo de Relatório -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            📋 Tipo de Relatório
+                        </h3>
+                        
+                        <div class="option-group">
+                            <label class="option-card">
+                                <input type="radio" name="tipo" value="resumido">
+                                <div class="option-title">⚡ Resumido</div>
+                                <div class="option-description">
+                                    Relatório conciso com apenas os pontos principais. Ideal para análises rápidas.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card selected">
+                                <input type="radio" name="tipo" value="completo" checked>
+                                <div class="option-title">📊 Completo</div>
+                                <div class="option-description">
+                                    Análise detalhada e abrangente da propriedade. Recomendado para planejamento.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card">
+                                <input type="radio" name="tipo" value="tecnico">
+                                <div class="option-title">🔬 Técnico Avançado</div>
+                                <div class="option-description">
+                                    Relatório científico com dados estatísticos e análises quantitativas.
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Foco do Relatório -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            🎯 Foco Principal
+                        </h3>
+                        
+                        <div class="option-group">
+                            <label class="option-card selected">
+                                <input type="radio" name="foco" value="geral" checked>
+                                <div class="option-title">🌾 Análise Geral</div>
+                                <div class="option-description">
+                                    Visão equilibrada de todos os aspectos da propriedade.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card">
+                                <input type="radio" name="foco" value="produtividade">
+                                <div class="option-title">📈 Produtividade</div>
+                                <div class="option-description">
+                                    Foco em rendimento, otimização e melhorias técnicas.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card">
+                                <input type="radio" name="foco" value="sustentabilidade">
+                                <div class="option-title">🌱 Sustentabilidade</div>
+                                <div class="option-description">
+                                    Práticas sustentáveis e agricultura regenerativa.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card">
+                                <input type="radio" name="foco" value="economia">
+                                <div class="option-title">💰 Viabilidade Econômica</div>
+                                <div class="option-description">
+                                    Análise financeira, custos e rentabilidade.
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Tom da Comunicação -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            💬 Tom da Comunicação
+                        </h3>
+                        
+                        <div class="option-group">
+                            <label class="option-card selected">
+                                <input type="radio" name="tom" value="formal" checked>
+                                <div class="option-title">🎩 Formal</div>
+                                <div class="option-description">
+                                    Linguagem profissional e técnica. Ideal para documentos oficiais.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card">
+                                <input type="radio" name="tom" value="casual">
+                                <div class="option-title">😊 Conversacional</div>
+                                <div class="option-description">
+                                    Linguagem acessível e amigável. Fácil de entender.
+                                </div>
+                            </label>
+                            
+                            <label class="option-card">
+                                <input type="radio" name="tom" value="tecnico_avancado">
+                                <div class="option-title">🧪 Científico</div>
+                                <div class="option-description">
+                                    Terminologia científica avançada para especialistas.
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="preview-section">
+                        <h4 class="preview-title">📋 Configuração Atual</h4>
+                        <div class="preview-text" id="previewText">
+                            Relatório <strong>Completo</strong> com foco em <strong>Análise Geral</strong> usando tom <strong>Formal</strong>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <a href="{% url 'ver_detalhes_fazenda' fazenda.id %}" class="btn btn-secondary">
+                            ✖ Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            🚀 Gerar Relatório
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Seleção de opções
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                const group = radio.name;
+                
+                // Remove seleção anterior
+                document.querySelectorAll(`input[name="${group}"]`).forEach(r => {
+                    r.closest('.option-card').classList.remove('selected');
+                });
+                
+                // Adiciona seleção atual
+                this.classList.add('selected');
+                radio.checked = true;
+                
+                updatePreview();
+            });
+        });
+
+        // Atualiza preview
+        function updatePreview() {
+            const tipo = document.querySelector('input[name="tipo"]:checked');
+            const foco = document.querySelector('input[name="foco"]:checked');
+            const tom = document.querySelector('input[name="tom"]:checked');
+            
+            const tipos = {
+                'resumido': 'Resumido',
+                'completo': 'Completo', 
+                'tecnico': 'Técnico Avançado'
+            };
+            
+            const focos = {
+                'geral': 'Análise Geral',
+                'produtividade': 'Produtividade',
+                'sustentabilidade': 'Sustentabilidade',
+                'economia': 'Viabilidade Econômica'
+            };
+            
+            const tons = {
+                'formal': 'Formal',
+                'casual': 'Conversacional',
+                'tecnico_avancado': 'Científico'
+            };
+            
+            const preview = `Relatório <strong>${tipos[tipo.value]}</strong> com foco em <strong>${focos[foco.value]}</strong> usando tom <strong>${tons[tom.value]}</strong>`;
+            
+            document.getElementById('previewText').innerHTML = preview;
+        }
+
+        // Inicializar
+        updatePreview();
+    </script>
+</body>
+</html>

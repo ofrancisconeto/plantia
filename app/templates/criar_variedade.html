@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Criar Nova Variedade</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(31, 41, 55, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #374151;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    background: rgba(75, 85, 99, 0.5);
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: rgba(75, 85, 99, 0.8);
+    transform: translateX(-2px);
+}
+
+.back-btn::before {
+    content: "←";
+    font-size: 16px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Main Content */
+.main-content {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px);
+    padding: 2rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #10b981;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.form-subtitle {
+    font-size: 16px;
+    color: #9ca3af;
+}
+
+.safra-info {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.safra-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.safra-details h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.safra-meta {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.form-section {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #10b981;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    color: #d1d5db;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-input, .form-select {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.form-input::placeholder {
+    color: #6b7280;
+}
+
+.input-icon {
+    position: relative;
+}
+
+.input-icon::before {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #6b7280;
+    pointer-events: none;
+}
+
+.input-plant::before { content: "🌱"; }
+.input-area::before { content: "📏"; }
+.input-weight::before { content: "⚖️"; }
+
+.field-description {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.form-actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #059669;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #047857;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+}
+
+.btn-secondary {
+    background: rgba(75, 85, 99, 0.5);
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+}
+
+.btn-secondary:hover {
+    background: rgba(75, 85, 99, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .form-card {
+        padding: 24px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        justify-content: center;
+    }
+
+    .safra-info {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+   
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'detalhes_safra' safra.id %}" class="back-btn">Voltar</a>
+                <h1 class="page-title">Criar Nova Variedade</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h1 class="form-title">
+                        🌱 Nova Variedade
+                    </h1>
+                    <p class="form-subtitle">Cadastre uma nova variedade de cultura para esta safra</p>
+                </div>
+
+                <!-- Safra Info -->
+                <div class="safra-info">
+                    <div class="safra-icon">🌾</div>
+                    <div class="safra-details">
+                        <h3>{{ safra.nome }}</h3>
+                        <div class="safra-meta">
+                            {{ fazenda.nome_fazenda }} • 
+                            {{ safra.data_inicio|date:"d/m/Y" }} - {{ safra.data_fim|date:"d/m/Y" }}
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{% url 'criar_variedade' safra.id %}" method="POST" id="variedadeForm">
+                    {% csrf_token %}
+                    
+                    <!-- Informações Básicas -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📋</span>
+                            Informações da Variedade
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nome" class="form-label">
+                                    Nome da Variedade <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-plant">
+                                    <input 
+                                        type="text" 
+                                        id="nome" 
+                                        name="nome" 
+                                        class="form-input" 
+                                        placeholder="Ex: Milho Olimpo, Soja TMG 7262"
+                                        required
+                                        maxlength="100"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Nome comercial da variedade plantada
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cultura_base" class="form-label">
+                                    Cultura Base <span class="required">*</span>
+                                </label>
+                                <select id="cultura_base" name="cultura_base" class="form-select" required>
+                                    <option value="">Selecione a cultura</option>
+                                    {% for value, label in cultura_choices %}
+                                        <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="field-description">
+                                    Tipo principal da cultura (milho, soja, etc.)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Área Plantada -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📏</span>
+                            Área Plantada
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="area_total_plantada" class="form-label">
+                                    Área Total Plantada (hectares) <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-area">
+                                    <input 
+                                        type="number" 
+                                        id="area_total_plantada" 
+                                        name="area_total_plantada" 
+                                        class="form-input" 
+                                        placeholder="0.00"
+                                        min="0.01"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Área total plantada com esta variedade na safra
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Volume Colhido (Opcional) -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>⚖️</span>
+                            Volume Colhido (Opcional)
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="volume_total_colhido" class="form-label">
+                                    Volume Total Colhido (kg)
+                                </label>
+                                <div class="input-icon input-weight">
+                                    <input 
+                                        type="number" 
+                                        id="volume_total_colhido" 
+                                        name="volume_total_colhido" 
+                                        class="form-input" 
+                                        placeholder="0"
+                                        min="0"
+                                        step="0.01"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Peso total colhido desta variedade. Pode ser preenchido após a colheita.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ações do Formulário -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="cancelarForm()">
+                            <span>✖</span>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>✓</span>
+                            Criar Variedade
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Função cancelar
+        function cancelarForm() {
+            if (confirm('Tem certeza que deseja cancelar? Os dados não salvos serão perdidos.')) {
+                window.history.back();
+            }
+        }
+
+        // Validação do formulário
+        document.getElementById('variedadeForm').addEventListener('submit', function(e) {
+            const nome = document.getElementById('nome').value.trim();
+            const cultura = document.getElementById('cultura_base').value;
+            const area = document.getElementById('area_total_plantada').value;
+            
+            if (!nome || !cultura || !area) {
+                e.preventDefault();
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return false;
+            }
+            
+            if (parseFloat(area) <= 0) {
+                e.preventDefault();
+                alert('A área plantada deve ser maior que zero.');
+                return false;
+            }
+            
+            // Feedback visual
+            const submitBtn = this.querySelector('.btn-primary');
+            submitBtn.innerHTML = '<span>⏳</span> Criando...';
+            submitBtn.disabled = true;
+        });
+
+        // Sugestões baseadas na cultura selecionada
+        document.getElementById('cultura_base').addEventListener('change', function() {
+            const nomeInput = document.getElementById('nome');
+            const cultura = this.value;
+            
+            // Só sugerir se o campo nome estiver vazio
+            if (!nomeInput.value && cultura) {
+                const sugestoes = {
+                    'milho': ['Milho Olimpo', 'Milho Guepardo', 'Milho Feroz'],
+                    'soja': ['Soja TMG 7262', 'Soja BMX Turbo', 'Soja NS 6906'],
+                    'algodao': ['Algodão FM 940', 'Algodão TMG 81'],
+                    'feijao': ['Feijão BRS Estilo', 'Feijão IPR Tangará'],
+                    'cafe': ['Café Mundo Novo', 'Café Catuaí Vermelho']
+                };
+                
+                if (sugestoes[cultura]) {
+                    nomeInput.placeholder = sugestoes[cultura][0];
+                    nomeInput.style.borderColor = '#059669';
+                }
+            }
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('PlantIA - Formulário de Nova Variedade carregado');
+            
+            // Foco no primeiro campo
+            document.getElementById('nome').focus();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Criar Nova Safra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(75, 85, 99, 0.8);
+            transform: translateX(-2px);
+        }
+
+        .back-btn::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .form-subtitle {
+            font-size: 16px;
+            color: #9ca3af;
+        }
+
+        .fazenda-info {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .fazenda-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .fazenda-details h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .fazenda-location {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+            max-height: 200px;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon::before {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #6b7280;
+            pointer-events: none;
+        }
+
+        .input-safra::before { content: "🌾"; }
+        .input-date::before { content: "📅"; }
+        .input-status::before { content: "📊"; }
+        .input-notes::before { content: "📝"; }
+
+        .field-description {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .status-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .status-option {
+            background: rgba(17, 24, 39, 0.5);
+            border: 2px solid #374151;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .status-option:hover {
+            border-color: #059669;
+            transform: translateY(-1px);
+        }
+
+        .status-option.selected {
+            border-color: #10b981;
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .status-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .status-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .status-description {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .form-actions {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+        }
+
+        .btn-secondary {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.8);
+        }
+
+        .preview-section {
+            background: rgba(5, 150, 105, 0.05);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .preview-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        .preview-content {
+            color: #d1d5db;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .preview-label {
+            color: #9ca3af;
+        }
+
+        .preview-value {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .form-card {
+                padding: 24px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .fazenda-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'listar_safras_fazenda' fazenda.id %}" class="back-btn">Voltar</a>
+                <h1 class="page-title">Criar Nova Safra</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h1 class="form-title">
+                        🌾 Nova Safra
+                    </h1>
+                    <p class="form-subtitle">Crie uma nova safra para gerenciar talhões e acompanhar a produtividade</p>
+                </div>
+
+                <!-- Fazenda Info -->
+                <div class="fazenda-info">
+                    <div class="fazenda-icon">🏡</div>
+                    <div class="fazenda-details">
+                        <h3>{{ fazenda.nome_fazenda }}</h3>
+                        <div class="fazenda-location">{{ fazenda.cidade }}, {{ fazenda.estado }} • {{ fazenda.hectares }} hectares</div>
+                    </div>
+                </div>
+
+                <form action="{% url 'criar_safra' fazenda.id %}" method="POST" id="safraForm">
+                    {% csrf_token %}
+                    
+                    <!-- Informações Básicas -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📋</span>
+                            Informações Básicas
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nome" class="form-label">
+                                    Nome da Safra <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-safra">
+                                    <input 
+                                        type="text" 
+                                        id="nome" 
+                                        name="nome" 
+                                        class="form-input" 
+                                        placeholder="Ex: Safra 2024/2025"
+                                        required
+                                        maxlength="100"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Nome identificador da safra (ex: Safra 24/25, Verão 2025)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Período da Safra -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📅</span>
+                            Período da Safra
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="data_inicio" class="form-label">
+                                    Data de Início <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_inicio" 
+                                        name="data_inicio" 
+                                        class="form-input" 
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Quando a safra será iniciada (planejamento/preparo)
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="data_fim" class="form-label">
+                                    Data de Término <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_fim" 
+                                        name="data_fim" 
+                                        class="form-input" 
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Previsão de término da safra (colheita final)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status da Safra -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📊</span>
+                            Status Inicial
+                        </h2>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Situação Atual da Safra <span class="required">*</span>
+                            </label>
+                            <div class="status-options">
+                                <label class="status-option selected">
+                                    <input type="radio" name="status" value="planejamento" checked>
+                                    <div class="status-label">📋 Planejamento</div>
+                                    <div class="status-description">Safra em fase de planejamento</div>
+                                </label>
+                                
+                                <label class="status-option">
+                                    <input type="radio" name="status" value="plantio">
+                                    <div class="status-label">🌱 Em Plantio</div>
+                                    <div class="status-description">Processo de plantio iniciado</div>
+                                </label>
+                                
+                                <label class="status-option">
+                                    <input type="radio" name="status" value="desenvolvimento">
+                                    <div class="status-label">🌿 Em Desenvolvimento</div>
+                                    <div class="status-description">Plantas em crescimento</div>
+                                </label>
+                                
+                                <label class="status-option">
+                                    <input type="radio" name="status" value="colheita">
+                                    <div class="status-label">🚜 Em Colheita</div>
+                                    <div class="status-description">Processo de colheita ativo</div>
+                                </label>
+                                
+                                <label class="status-option">
+                                    <input type="radio" name="status" value="finalizada">
+                                    <div class="status-label">✅ Finalizada</div>
+                                    <div class="status-description">Safra totalmente concluída</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estratégia de Adubação -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>🧪</span>
+                            Estratégia de Adubação
+                        </h2>
+                        <div class="form-group full-width">
+                            <label for="adubacao" class="form-label">
+                                Plano de Adubação
+                            </label>
+                            <div class="input-icon input-notes">
+                                <textarea 
+                                    id="adubacao" 
+                                    name="adubacao" 
+                                    class="form-textarea" 
+                                    placeholder="Descreva a estratégia de adubação para esta safra... Ex: Aplicação de NPK 20-00-20 na base, cobertura com ureia aos 30 dias, micronutrientes conforme análise foliar..."
+                                    rows="4"
+                                ></textarea>
+                            </div>
+                            <div class="field-description">
+                                Estratégia nutricional e cronograma de adubação (opcional)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="preview-section" id="previewSection">
+                        <div class="preview-title">📋 Resumo da Nova Safra</div>
+                        <div class="preview-content">
+                            <div class="preview-item">
+                                <span class="preview-label">Nome:</span>
+                                <span class="preview-value" id="previewNome">-</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Período:</span>
+                                <span class="preview-value" id="previewPeriodo">-</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Duração:</span>
+                                <span class="preview-value" id="previewDuracao">-</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Status:</span>
+                                <span class="preview-value" id="previewStatus">Planejamento</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Fazenda:</span>
+                                <span class="preview-value">{{ fazenda.nome_fazenda }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ações do Formulário -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="cancelarForm()">
+                            <span>✖</span>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>✓</span>
+                            Criar Safra
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Seleção de status
+        document.querySelectorAll('.status-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove seleção anterior
+                document.querySelectorAll('.status-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Adiciona seleção atual
+                this.classList.add('selected');
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                updatePreview();
+            });
+        });
+
+        // Validação de datas
+        document.getElementById('data_inicio').addEventListener('change', function() {
+            const dataInicio = new Date(this.value);
+            const dataFimInput = document.getElementById('data_fim');
+            
+            // Define data mínima para fim
+            dataFimInput.min = this.value;
+            
+            // Se data fim já está definida e é menor que início, limpa
+            if (dataFimInput.value && new Date(dataFimInput.value) <= dataInicio) {
+                dataFimInput.value = '';
+            }
+            
+            updatePreview();
+        });
+
+        document.getElementById('data_fim').addEventListener('change', function() {
+            const dataInicio = document.getElementById('data_inicio').value;
+            const dataFim = new Date(this.value);
+            
+            if (dataInicio && new Date(dataInicio) >= dataFim) {
+                alert('A data de término deve ser posterior à data de início!');
+                this.value = '';
+                return;
+            }
+            
+            updatePreview();
+        });
+
+        // Atualizar preview em tempo real
+        function updatePreview() {
+            const nome = document.getElementById('nome').value || '-';
+            const dataInicio = document.getElementById('data_inicio').value;
+            const dataFim = document.getElementById('data_fim').value;
+            const status = document.querySelector('input[name="status"]:checked');
+            
+            // Atualizar preview
+            document.getElementById('previewNome').textContent = nome;
+            
+            if (dataInicio && dataFim) {
+                const inicio = new Date(dataInicio).toLocaleDateString('pt-BR');
+                const fim = new Date(dataFim).toLocaleDateString('pt-BR');
+                document.getElementById('previewPeriodo').textContent = `${inicio} - ${fim}`;
+                
+                // Calcular duração
+                const duracao = Math.ceil((new Date(dataFim) - new Date(dataInicio)) / (1000 * 60 * 60 * 24));
+                document.getElementById('previewDuracao').textContent = `${duracao} dias`;
+            } else {
+                document.getElementById('previewPeriodo').textContent = '-';
+                document.getElementById('previewDuracao').textContent = '-';
+            }
+            
+            if (status) {
+                const statusText = status.closest('.status-option').querySelector('.status-label').textContent;
+                document.getElementById('previewStatus').textContent = statusText;
+            }
+        }
+
+        // Event listeners para atualizar preview
+        document.getElementById('nome').addEventListener('input', updatePreview);
+
+        // Função cancelar
+        function cancelarForm() {
+            if (confirm('Tem certeza que deseja cancelar? Os dados não salvos serão perdidos.')) {
+                window.history.back();
+            }
+        }
+
+        // Validação do formulário
+        document.getElementById('safraForm').addEventListener('submit', function(e) {
+            const nome = document.getElementById('nome').value.trim();
+            const dataInicio = document.getElementById('data_inicio').value;
+            const dataFim = document.getElementById('data_fim').value;
+            
+            if (!nome || !dataInicio || !dataFim) {
+                e.preventDefault();
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return false;
+            }
+            
+            if (new Date(dataInicio) >= new Date(dataFim)) {
+                e.preventDefault();
+                alert('A data de término deve ser posterior à data de início.');
+                return false;
+            }
+            
+            // Feedback visual
+            const submitBtn = this.querySelector('.btn-primary');
+            submitBtn.innerHTML = '<span>⏳</span> Criando...';
+            submitBtn.disabled = true;
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('PlantIA - Formulário de Nova Safra carregado');
+            updatePreview();
+            
+            // Definir data mínima como hoje
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('data_inicio').min = hoje;
+        });
+    </script>
+</body>
+</html>

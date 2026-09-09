@@ -29,7 +29,7 @@ OPENAI_API_KEY = os.getenv('OPENAI_API_KEY',)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -133,3 +133,6 @@ OPENAI_TEMPERATURE = 0.7
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+CSRF_TRUSTED_ORIGINS = ['https://3b95-2804-214-90a3-be33-d1d3-c435-6498-ad7f.ngrok-free.app']

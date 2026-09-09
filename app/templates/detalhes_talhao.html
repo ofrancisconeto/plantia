@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - {{ talhao.nome }}</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(31, 41, 55, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #374151;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    background: rgba(75, 85, 99, 0.5);
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: rgba(75, 85, 99, 0.8);
+    transform: translateX(-2px);
+}
+
+.back-btn::before {
+    content: "←";
+    font-size: 16px;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-header {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #d97706;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-top: 80px;
+    margin-bottom: 80px;
+    min-height: calc(100vh - 160px);
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Talhão Header */
+.talhao-header {
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+}
+
+.talhao-main-info {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.talhao-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.talhao-name-section {
+    flex: 1;
+}
+
+.talhao-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.talhao-path {
+    font-size: 16px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+.talhao-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-colhido {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-plantado {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-programado {
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.status-atrasado {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.variedade-badge {
+    background: rgba(5, 150, 105, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+.fase-badge {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.stat-card {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f59e0b;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.stat-unit {
+    font-size: 10px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* Section Styles */
+.section {
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-icon {
+    width: 32px;
+    height: 32px;
+    background: #f59e0b;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Informações Detalhadas */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.info-item {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.info-label {
+    font-size: 12px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.info-value {
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.info-description {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* Timeline de Datas */
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #374151;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 20px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #374151;
+}
+
+.timeline-dot.completed {
+    background: #22c55e;
+    border-color: #22c55e;
+}
+
+.timeline-dot.current {
+    background: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.timeline-dot.future {
+    background: #6b7280;
+    border-color: #6b7280;
+}
+
+.timeline-content {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.timeline-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.timeline-date {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* Próximas Ações */
+.acoes-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.acao-item {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.acao-item:hover {
+    border-color: #f59e0b;
+    transform: translateY(-1px);
+}
+
+.acao-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.urgencia-alta {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.urgencia-media {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.urgencia-baixa {
+    background: rgba(107, 114, 128, 0.2);
+    color: #9ca3af;
+}
+
+.acao-content {
+    flex: 1;
+}
+
+.acao-titulo {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.acao-descricao {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* Comparação */
+.comparacao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.comparacao-item {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.comparacao-valor {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f59e0b;
+    margin-bottom: 8px;
+}
+
+.comparacao-label {
+    font-size: 12px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.comparacao-posicao {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* Fotos Grid */
+.fotos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.foto-item {
+    position: relative;
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.foto-item:hover {
+    border-color: #f59e0b;
+    transform: scale(1.05);
+}
+
+.foto-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    padding: 8px;
+    color: white;
+    font-size: 12px;
+}
+
+.foto-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #6b7280;
+    text-align: center;
+    font-size: 14px;
+}
+
+.foto-placeholder-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #9ca3af;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.empty-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.empty-description {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Footer */
+.footer {
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #374151;
+    padding: 1rem 2rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.footer-left::before {
+    content: "©";
+    font-weight: 700;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-link {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #f59e0b;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .stats-grid,
+    .info-grid,
+    .comparacao-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    
+    .fotos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .talhao-header {
+        padding: 20px;
+    }
+    
+    .talhao-main-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .talhao-name {
+        font-size: 24px;
+    }
+    
+    .stats-grid,
+    .info-grid,
+    .comparacao-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .fotos-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .header-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .footer {
+        padding: 1rem;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .talhao-header,
+    .section {
+        padding: 16px;
+    }
+    
+    .talhao-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    
+    .talhao-name {
+        font-size: 20px;
+    }
+    
+    .stats-grid,
+    .info-grid,
+    .comparacao-grid {
+        grid-template-columns: 1fr;
+    }
+}       
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'detalhes_safra' safra.id %}" class="back-btn">Voltar</a>
+                <h1 class="page-title">{{ talhao.nome }}</h1>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'editar_talhao' talhao.id %}" class="btn-header btn-edit">
+                    ✏️ Editar
+                </a>
+                <button class="btn-header btn-delete" onclick="confirmarExclusao()">
+                    🗑️ Excluir
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Talhão Header -->
+            <div class="talhao-header">
+                <div class="talhao-main-info">
+                    <div class="talhao-avatar">🗺️</div>
+                    <div class="talhao-name-section">
+                        <h1 class="talhao-name">{{ talhao.nome }}</h1>
+                        <div class="talhao-path">{{ safra.nome }} • {{ fazenda.nome_fazenda }}</div>
+                        <div class="talhao-badges">
+                            <div class="status-badge status-{{ stats.status_colheita|lower }}">
+                                {{ stats.status_colheita }}
+                            </div>
+                            <div class="variedade-badge">
+                                {{ variedade_info.cultura_base }}: {{ talhao.variedade_plantada }}
+                            </div>
+                            {% if datas_info.fase_cultura %}
+                            <div class="fase-badge">
+                                {{ datas_info.fase_cultura }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.area_hectares }}</div>
+                        <div class="stat-label">Hectares</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.populacao|floatformat:0 }}</div>
+                        <div class="stat-label">Plantas/ha</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.populacao_total|floatformat:0 }}</div>
+                        <div class="stat-label">Total Plantas</div>
+                    </div>
+                    {% if stats.produtividade > 0 %}
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.produtividade }}</div>
+                        <div class="stat-label">Sacas/ha</div>
+                    </div>
+                    {% endif %}
+                    {% if stats.peso_colhido %}
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.peso_colhido|floatformat:0 }}</div>
+                        <div class="stat-label">Kg Colhidos</div>
+                    </div>
+                    {% endif %}
+                    {% if stats.rendimento_por_planta > 0 %}
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.rendimento_por_planta }}</div>
+                        <div class="stat-label">Gramas/planta</div>
+                    </div>
+                    {% endif %}
+                    {% if datas_info.dias_desde_plantio is not None %}
+                    <div class="stat-card">
+                        <div class="stat-number">{{ datas_info.dias_desde_plantio }}</div>
+                        <div class="stat-label">Dias Plantado</div>
+                    </div>
+                    {% endif %}
+                    {% if stats.dias_para_colheita is not None %}
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.dias_para_colheita }}</div>
+                        <div class="stat-label">Dias p/ Colheita</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Informações Detalhadas -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">📊</div>
+                        Informações Detalhadas
+                    </div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Variedade Plantada</div>
+                        <div class="info-value">{{ talhao.variedade_plantada }}</div>
+                        <div class="info-description">{{ variedade_info.cultura_base }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Área do Talhão</div>
+                        <div class="info-value">{{ talhao.area_hectares }} hectares</div>
+                        <div class="info-description">
+                            {% if comparacao.posicao_area > 0 %}
+                                {{ comparacao.posicao_area }}º maior da safra
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">População</div>
+                        <div class="info-value">{{ talhao.populacao|floatformat:0 }} plantas/ha</div>
+                        <div class="info-description">{{ stats.populacao_total|floatformat:0 }} plantas total</div>
+                    </div>
+                    
+                    {% if stats.produtividade > 0 %}
+                    <div class="info-item">
+                        <div class="info-label">Produtividade</div>
+                        <div class="info-value">{{ stats.produtividade }} sacas/ha</div>
+                        <div class="info-description">
+                            {% if comparacao.posicao_produtividade > 0 %}
+                                {{ comparacao.posicao_produtividade }}º lugar na safra
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if talhao.peso_colhido %}
+                    <div class="info-item">
+                        <div class="info-label">Peso Colhido</div>
+                        <div class="info-value">{{ talhao.peso_colhido|floatformat:0 }} kg</div>
+                        <div class="info-description">{{ stats.rendimento_por_planta }}g por planta</div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="info-item">
+                        <div class="info-label">Status da Colheita</div>
+                        <div class="info-value">{{ stats.status_colheita }}</div>
+                        <div class="info-description">
+                            {% if stats.dias_para_colheita is not None and stats.dias_para_colheita >= 0 %}
+                                Em {{ stats.dias_para_colheita }} dias
+                            {% elif talhao.data_colheita %}
+                                {{ talhao.data_colheita|date:"d/m/Y" }}
+                            {% else %}
+                                Não programada
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline de Datas -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">📅</div>
+                        Cronograma
+                    </div>
+                </div>
+                
+                <div class="timeline">
+                    <!-- Data de Plantio -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot completed"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">📱 Plantio Realizado</div>
+                            <div class="timeline-date">
+                                {% if talhao.data_plantio %}
+                                    {{ talhao.data_plantio|date:"d/m/Y" }} 
+                                    {% if datas_info.dias_desde_plantio is not None %}
+                                        ({{ datas_info.dias_desde_plantio }} dias atrás)
+                                    {% endif %}
+                                {% else %}
+                                    Data não informada
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Fase Atual -->
+                    {% if datas_info.fase_cultura %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot current"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">🌱 Fase Atual</div>
+                            <div class="timeline-date">{{ datas_info.fase_cultura }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Data de Colheita -->
+                    {% if talhao.data_colheita %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot {% if talhao.peso_colhido %}completed{% else %}future{% endif %}"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">
+                                {% if talhao.peso_colhido %}
+                                    ✅ Colheita Realizada
+                                {% else %}
+                                    🚜 Colheita Programada
+                                {% endif %}
+                            </div>
+                            <div class="timeline-date">
+                                {{ talhao.data_colheita|date:"d/m/Y" }}
+                                {% if not talhao.peso_colhido and stats.dias_para_colheita is not None and stats.dias_para_colheita >= 0 %}
+                                    (em {{ stats.dias_para_colheita }} dias)
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Última Visita -->
+                    {% if talhao.data_ultima_visita %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot completed"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">👁️ Última Visita</div>
+                            <div class="timeline-date">{{ talhao.data_ultima_visita|date:"d/m/Y" }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Próxima Visita -->
+                    {% if talhao.data_proxima_visita %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot future"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">📅 Próxima Visita</div>
+                            <div class="timeline-date">{{ talhao.data_proxima_visita|date:"d/m/Y" }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Próximas Ações -->
+            {% if proximas_acoes %}
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">⚡</div>
+                        Próximas Ações
+                    </div>
+                </div>
+                
+                <div class="acoes-grid">
+                    {% for acao in proximas_acoes %}
+                    <div class="acao-item">
+                        <div class="acao-icon urgencia-{{ acao.urgencia|lower }}"> <!-- Adicionado |lower para consistência com CSS -->
+                            {% if acao.tipo == 'visita_vencida' %}🔴
+                            {% elif acao.tipo == 'visita_proxima' %}🟡
+                            {% elif acao.tipo == 'colheita_vencida' %}🔴
+                            {% elif acao.tipo == 'colheita_proxima' %}🟡
+                            {% elif acao.tipo == 'agendar_visita' %}⚪
+                            {% else %}📋
+                            {% endif %}
+                        </div>
+                        <div class="acao-content">
+                            <div class="acao-titulo">{{ acao.titulo }}</div>
+                            <div class="acao-descricao">{{ acao.descricao }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Comparação com Outros Talhões -->
+            {% if comparacao.total_talhoes_safra > 0 %} <!-- Mudado para > 0, pois se for 0, não tem o que comparar. -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">📈</div>
+                        Comparação na Safra
+                    </div>
+                </div>
+                
+                <div class="comparacao-grid">
+                    <div class="comparacao-item">
+                         <!-- total_talhoes_safra é o número de *outros* talhões. +1 para incluir o atual -->
+                        <div class="comparacao-valor">{{ comparacao.total_talhoes_safra|add:1 }}</div>
+                        <div class="comparacao-label">Total Talhões</div>
+                        <div class="comparacao-posicao">na safra</div>
+                    </div>
+                    
+                    {% if comparacao.area_media_safra > 0 %}
+                    <div class="comparacao-item">
+                        <div class="comparacao-valor">{{ comparacao.area_media_safra|floatformat:2 }}</div>
+                        <div class="comparacao-label">Área Média (ha)</div>
+                        <div class="comparacao-posicao">da safra</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if comparacao.produtividade_media_safra > 0 %}
+                    <div class="comparacao-item">
+                        <div class="comparacao-valor">{{ comparacao.produtividade_media_safra|floatformat:2 }}</div>
+                        <div class="comparacao-label">Prod. Média (sc/ha)</div>
+                        <div class="comparacao-posicao">da safra</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if comparacao.posicao_area > 0 %}
+                    <div class="comparacao-item">
+                        <div class="comparacao-valor">{{ comparacao.posicao_area }}º</div>
+                        <div class="comparacao-label">Posição Área</div>
+                        <div class="comparacao-posicao">ranking tamanho</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if comparacao.posicao_produtividade > 0 %}
+                    <div class="comparacao-item">
+                        <div class="comparacao-valor">{{ comparacao.posicao_produtividade }}º</div>
+                        <div class="comparacao-label">Posição Produtividade</div>
+                        <div class="comparacao-posicao">ranking performance</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Fotos do Talhão -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">📸</div>
+                        Fotos do Talhão
+                    </div>
+                    <a href="{% url 'editar_talhao' talhao.id %}" class="btn-header btn-edit">
+                        ➕ Adicionar Fotos
+                    </a>
+                </div>
+                
+                {% if fotos %}
+                    <div class="fotos-grid">
+                        {% for foto in fotos %}
+                        <div class="foto-item" onclick="abrirFoto('{{ foto.imagem.url }}')">
+                            <img src="{{ foto.imagem.url }}" alt="{{ foto.descricao|default:'Foto do talhão' }}" class="foto-image">
+                            <div class="foto-overlay">
+                                {{ foto.data_foto|date:"d/m/Y" }}
+                                {% if foto.descricao %}
+                                    <br>{{ foto.descricao|truncatechars:30 }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="fotos-grid">
+                        <div class="foto-item" style="cursor: default;"> <!-- Placeholder não clicável -->
+                            <div class="foto-placeholder">
+                                <div class="foto-placeholder-icon">📷</div>
+                                <div>Nenhuma foto</div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Histórico de Visitas -->
+            {% if talhao.historico_visitas %}
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">📋</div>
+                        Histórico de Visitas
+                    </div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item" style="grid-column: 1 / -1;">
+                        <div class="info-label">Anotações das Visitas</div>
+                        <div class="info-value" style="white-space: pre-wrap; font-weight: normal; line-height: 1.6;">{{ talhao.historico_visitas }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Anotações -->
+            {% if talhao.anotacoes %}
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-icon">📝</div>
+                        Anotações
+                    </div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item" style="grid-column: 1 / -1;">
+                        <div class="info-label">Observações Específicas</div>
+                        <div class="info-value" style="white-space: pre-wrap; font-weight: normal; line-height: 1.6;">{{ talhao.anotacoes }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">© {% now "Y" %} PlantIA - Sistema de Gestão Agrícola</div>
+            <div class="footer-right">
+                <a href="#" class="footer-link">Suporte</a>
+                <a href="#" class="footer-link">Política de Privacidade</a>
+                <a href="#" class="footer-link">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        // Função para confirmar exclusão
+        function confirmarExclusao() {
+            let mensagem = `Tem certeza que deseja EXCLUIR o talhão "${talhaoData.nome}" (${talhaoData.area} ha)?`;
+            
+            const dadosImportantes = [];
+            
+            if (talhaoData.pesoColhido) {
+                dadosImportantes.push(`• Peso colhido: ${talhaoData.pesoColhido} kg`);
+            }
+            
+            if (talhaoData.totalFotos > 0) {
+                dadosImportantes.push(`• ${talhaoData.totalFotos} foto(s) anexada(s)`);
+            }
+            
+            if (talhaoData.temHistorico) {
+                dadosImportantes.push('• Histórico de visitas');
+            }
+            
+            if (talhaoData.temAnotacoes) {
+                dadosImportantes.push('• Anotações específicas');
+            }
+            
+            if (dadosImportantes.length > 0) {
+                mensagem += '\n\nEste talhão contém dados importantes que serão perdidos permanentemente:\n';
+                mensagem += dadosImportantes.join('\n');
+            }
+            
+            mensagem += '\n\nEsta ação NÃO pode ser desfeita!';
+            
+            if (confirm(mensagem)) {
+                // Idealmente, aqui você faria uma requisição POST/DELETE com CSRF token
+                // window.location.href é GET e não é ideal para ações destrutivas
+                // Mas para seguir o padrão do código original:
+                window.location.href = talhaoData.urlExcluir;
+            }
+        }
+
+        // Função para abrir foto em modal
+        function abrirFoto(url) {
+            // Remover modal existente se houver
+            const existingModal = document.getElementById('fotoModal');
+            if (existingModal) {
+                document.body.removeChild(existingModal);
+            }
+
+            const modal = document.createElement('div');
+            modal.id = 'fotoModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.85);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                cursor: pointer;
+                padding: 20px; /* Espaço para fechar em telas menores */
+            `;
+            
+            const img = document.createElement('img');
+            img.src = url;
+            img.style.cssText = `
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+                border-radius: 8px;
+                box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            `;
+            
+            modal.appendChild(img);
+            document.body.appendChild(modal);
+            
+            const closeModal = () => {
+                if (document.body.contains(modal)) {
+                    document.body.removeChild(modal);
+                    document.removeEventListener('keydown', onKeyDown);
+                }
+            };
+
+            modal.addEventListener('click', closeModal);
+            
+            const onKeyDown = (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            };
+            document.addEventListener('keydown', onKeyDown);
+        }
+    </script>
+</body>
+</html>

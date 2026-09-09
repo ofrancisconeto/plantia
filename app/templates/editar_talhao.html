@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Editar Talhão</title>
+    <style>
+      * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(31, 41, 55, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #374151;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    background: rgba(75, 85, 99, 0.5);
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: rgba(75, 85, 99, 0.8);
+    transform: translateX(-2px);
+}
+
+.back-btn::before {
+    content: "←";
+    font-size: 16px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Main Content */
+.main-content {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px);
+    padding: 2rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid #374151;
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f59e0b;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.form-subtitle {
+    font-size: 16px;
+    color: #9ca3af;
+}
+
+.talhao-info {
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.talhao-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.talhao-details h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.talhao-meta {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.form-section {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #10b981;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    color: #d1d5db;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-input, .form-select, .form-textarea {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.form-input::placeholder {
+    color: #6b7280;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    max-height: 200px;
+}
+
+.input-icon {
+    position: relative;
+}
+
+.input-icon::before {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #6b7280;
+    pointer-events: none;
+}
+
+.input-talhao::before { content: "🗺️"; }
+.input-area::before { content: "📏"; }
+.input-date::before { content: "📅"; }
+.input-plant::before { content: "🌱"; }
+.input-population::before { content: "👥"; }
+.input-notes::before { content: "📝"; }
+.input-weight::before { content: "⚖️"; }
+.input-visit::before { content: "🗓️"; }
+
+.field-description {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.calculation-preview {
+    background: rgba(5, 150, 105, 0.1);
+    border: 1px solid rgba(5, 150, 105, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.calc-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #10b981;
+    margin-bottom: 12px;
+}
+
+.calc-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(5, 150, 105, 0.1);
+}
+
+.calc-item:last-child {
+    border-bottom: none;
+}
+
+.calc-label {
+    color: #9ca3af;
+}
+
+.calc-value {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.changes-preview {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    display: none;
+}
+
+.changes-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f59e0b;
+    margin-bottom: 12px;
+}
+
+.changes-content {
+    color: #d1d5db;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.change-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+}
+
+.change-item:last-child {
+    border-bottom: none;
+}
+
+.change-label {
+    color: #9ca3af;
+}
+
+.change-value {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.change-old {
+    color: #ef4444;
+    text-decoration: line-through;
+    margin-right: 8px;
+}
+
+.change-new {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.form-actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #d97706;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+}
+
+.btn-secondary {
+    background: rgba(75, 85, 99, 0.5);
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+}
+
+.btn-secondary:hover {
+    background: rgba(75, 85, 99, 0.8);
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .form-card {
+        padding: 24px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        justify-content: center;
+    }
+
+    .talhao-info {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'detalhes_safra' talhao.safra.id %}" class="back-btn">Voltar</a>
+                <h1 class="page-title">Edita o Talhão</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h1 class="form-title">
+                        ✏️ Editar Talhão
+                    </h1>
+                    <p class="form-subtitle">Atualize as informações do talhão conforme necessário</p>
+                </div>
+
+                <!-- Talhão Info -->
+                <div class="talhao-info">
+                    <div class="talhao-icon">🗺️</div>
+                    <div class="talhao-details">
+                        <h3>{{ talhao.nome }}</h3>
+                        <div class="talhao-meta">
+                            {{ safra.nome }} • {{ fazenda.nome_fazenda }} • 
+                            Criado em {{ talhao.data_criacao|date:"d/m/Y" }} • 
+                            {{ talhao.area_hectares }} hectares
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{% url 'editar_talhao' talhao.id %}" method="POST" id="editTalhaoForm">
+                    {% csrf_token %}
+                    
+                    <!-- Identificação do Talhão -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📋</span>
+                            Identificação do Talhão
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nome" class="form-label">
+                                    Nome/Número do Talhão <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-talhao">
+                                    <input 
+                                        type="text" 
+                                        id="nome" 
+                                        name="nome" 
+                                        class="form-input" 
+                                        placeholder="Ex: Talhão 01, Setor A, Quadra Norte"
+                                        value="{{ talhao.nome }}"
+                                        required
+                                        maxlength="100"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Identificação única do talhão nesta safra
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="area_hectares" class="form-label">
+                                    Área do Talhão (hectares) <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-area">
+                                    <input 
+                                        type="number" 
+                                        id="area_hectares" 
+                                        name="area_hectares" 
+                                        class="form-input" 
+                                        placeholder="0.00"
+                                        min="0.01"
+                                        step="0.01"
+                                        value="{{ talhao.area_hectares }}"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Área específica deste talhão em hectares
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datas de Plantio e Colheita -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📅</span>
+                            Cronograma do Talhão
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="data_plantio" class="form-label">
+                                    Data de Plantio <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_plantio" 
+                                        name="data_plantio" 
+                                        class="form-input" 
+                                        value="{{ talhao.data_plantio|date:'Y-m-d' }}"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Data específica em que este talhão foi plantado
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="data_colheita" class="form-label">
+                                    Data de Colheita (Prevista/Realizada)
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_colheita" 
+                                        name="data_colheita" 
+                                        class="form-input"
+                                        value="{% if talhao.data_colheita %}{{ talhao.data_colheita|date:'Y-m-d' }}{% endif %}"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Previsão ou data real da colheita
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Variedade e População -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>🌱</span>
+                            Plantio e Variedade
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="variedade_plantada" class="form-label">
+                                    Variedade Plantada <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-plant">
+                                    <input 
+                                        type="text" 
+                                        id="variedade_plantada" 
+                                        name="variedade_plantada" 
+                                        class="form-input" 
+                                        placeholder="Ex: Milho Olimpo, Soja TMG 7262"
+                                        value="{{ talhao.variedade_plantada }}"
+                                        required
+                                        maxlength="100"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Nome da variedade específica plantada neste talhão
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="populacao" class="form-label">
+                                    População (plantas/hectare) <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-population">
+                                    <input 
+                                        type="number" 
+                                        id="populacao" 
+                                        name="populacao" 
+                                        class="form-input" 
+                                        placeholder="65000"
+                                        min="1"
+                                        value="{{ talhao.populacao }}"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Quantidade de plantas por hectare plantadas
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peso Colhido -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>⚖️</span>
+                            Peso Colhido
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="peso_colhido" class="form-label">
+                                    Peso Líquido Colhido (kg)
+                                </label>
+                                <div class="input-icon input-weight">
+                                    <input 
+                                        type="number" 
+                                        id="peso_colhido" 
+                                        name="peso_colhido" 
+                                        class="form-input" 
+                                        placeholder="0"
+                                        min="0"
+                                        step="0.01"
+                                        value="{% if talhao.peso_colhido %}{{ talhao.peso_colhido|floatformat:0 }}{% endif %}"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Peso líquido pós-pesagem (romaneiro). Pode ser preenchido após a colheita.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Preview de Cálculo -->
+                        <div class="calculation-preview" id="calcPreview" style="display: none;">
+                            <div class="calc-title">📊 Cálculo Automático de Produtividade</div>
+                            <div class="calc-item">
+                                <span class="calc-label">Área do Talhão:</span>
+                                <span class="calc-value" id="calcArea">-</span>
+                            </div>
+                            <div class="calc-item">
+                                <span class="calc-label">Peso Colhido:</span>
+                                <span class="calc-value" id="calcPeso">-</span>
+                            </div>
+                            <div class="calc-item">
+                                <span class="calc-label">Produtividade:</span>
+                                <span class="calc-value" id="calcProdutividade">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visitas -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>🗓️</span>
+                            Histórico de Visitas
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="data_ultima_visita" class="form-label">
+                                    Data da Última Visita
+                                </label>
+                                <div class="input-icon input-visit">
+                                    <input 
+                                        type="date" 
+                                        id="data_ultima_visita" 
+                                        name="data_ultima_visita" 
+                                        class="form-input"
+                                        value="{% if talhao.data_ultima_visita %}{{ talhao.data_ultima_visita|date:'Y-m-d' }}{% endif %}"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="data_proxima_visita" class="form-label">
+                                    Próxima Visita Agendada
+                                </label>
+                                <div class="input-icon input-visit">
+                                    <input 
+                                        type="date" 
+                                        id="data_proxima_visita" 
+                                        name="data_proxima_visita" 
+                                        class="form-input"
+                                        value="{% if talhao.data_proxima_visita %}{{ talhao.data_proxima_visita|date:'Y-m-d' }}{% endif %}"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Agende a próxima visita técnica
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="historico_visitas" class="form-label">
+                                Histórico de Visitas
+                            </label>
+                            <div class="input-icon input-notes">
+                                <textarea 
+                                    id="historico_visitas" 
+                                    name="historico_visitas" 
+                                    class="form-textarea" 
+                                    placeholder="Registre aqui o histórico das visitas realizadas neste talhão..."
+                                    rows="4"
+                                >{{ talhao.historico_visitas }}</textarea>
+                            </div>
+                            <div class="field-description">
+                                Histórico detalhado das visitas realizadas neste talhão
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Anotações -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📝</span>
+                            Anotações e Observações
+                        </h2>
+                        <div class="form-group full-width">
+                            <label for="anotacoes" class="form-label">
+                                Anotações do Talhão
+                            </label>
+                            <div class="input-icon input-notes">
+                                <textarea 
+                                    id="anotacoes" 
+                                    name="anotacoes" 
+                                    class="form-textarea" 
+                                    placeholder="Observações específicas sobre este talhão, condições do solo, problemas encontrados, etc..."
+                                    rows="4"
+                                >{{ talhao.anotacoes }}</textarea>
+                            </div>
+                            <div class="field-description">
+                                Informações adicionais que podem ser úteis para o acompanhamento
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview das Mudanças -->
+                    <div class="changes-preview" id="changesPreview">
+                        <div class="changes-title">📝 Alterações Pendentes</div>
+                        <div class="changes-content" id="changesContent">
+                            <!-- Mudanças serão inseridas aqui via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Ações do Formulário -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="cancelarEdicao()">
+                            <span>✖</span>
+                            Cancelar
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="confirmarExclusao()">
+                            <span>🗑️</span>
+                            Excluir Talhão
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>💾</span>
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dados originais para comparação
+        const dadosOriginais = {
+            nome: '{{ talhao.nome }}',
+            area_hectares: '{{ talhao.area_hectares }}',
+            data_plantio: '{{ talhao.data_plantio|date:"Y-m-d" }}',
+            data_colheita: '{% if talhao.data_colheita %}{{ talhao.data_colheita|date:"Y-m-d" }}{% endif %}',
+            variedade_plantada: '{{ talhao.variedade_plantada }}',
+            populacao: '{{ talhao.populacao }}',
+            peso_colhido: '{% if talhao.peso_colhido %}{{ talhao.peso_colhido|floatformat:0 }}{% endif %}',
+            data_ultima_visita: '{% if talhao.data_ultima_visita %}{{ talhao.data_ultima_visita|date:"Y-m-d" }}{% endif %}',
+            data_proxima_visita: '{% if talhao.data_proxima_visita %}{{ talhao.data_proxima_visita|date:"Y-m-d" }}{% endif %}',
+            historico_visitas: `{{ talhao.historico_visitas|escapejs }}`,
+            anotacoes: `{{ talhao.anotacoes|escapejs }}`
+        };
+
+        // Preview de cálculo automático
+        function atualizarCalculos() {
+            const area = parseFloat(document.getElementById('area_hectares').value) || 0;
+            const peso = parseFloat(document.getElementById('peso_colhido').value) || 0;
+            
+            const calcPreview = document.getElementById('calcPreview');
+            
+            if (area > 0 && peso > 0) {
+                const produtividade = (peso / area) / 60; // 60kg = 1 saca
+                
+                document.getElementById('calcArea').textContent = `${area} hectares`;
+                document.getElementById('calcPeso').textContent = `${peso.toLocaleString()} kg`;
+                document.getElementById('calcProdutividade').textContent = `${produtividade.toFixed(2)} sacas/hectare`;
+                
+                calcPreview.style.display = 'block';
+            } else {
+                calcPreview.style.display = 'none';
+            }
+        }
+
+        // Event listeners para cálculo
+        document.getElementById('area_hectares').addEventListener('input', atualizarCalculos);
+        document.getElementById('peso_colhido').addEventListener('input', atualizarCalculos);
+
+        // Validação de datas
+        document.getElementById('data_plantio').addEventListener('change', function() {
+            const dataPlantio = new Date(this.value);
+            const dataColheitaInput = document.getElementById('data_colheita');
+            
+            // Data mínima para colheita é 30 dias após plantio
+            const dataMinima = new Date(dataPlantio);
+            dataMinima.setDate(dataMinima.getDate() + 30);
+            dataColheitaInput.min = dataMinima.toISOString().split('T')[0];
+            
+            // Se já há data de colheita e é anterior ao mínimo, alertar
+            if (dataColheitaInput.value && new Date(dataColheitaInput.value) < dataMinima) {
+                alert('A data de colheita deve ser pelo menos 30 dias após o plantio.');
+            }
+            
+            detectarMudancas();
+        });
+
+        // Detectar mudanças em todos os campos
+        function detectarMudancas() {
+            const dadosAtuais = {
+                nome: document.getElementById('nome').value,
+                area_hectares: document.getElementById('area_hectares').value,
+                data_plantio: document.getElementById('data_plantio').value,
+                data_colheita: document.getElementById('data_colheita').value,
+                variedade_plantada: document.getElementById('variedade_plantada').value,
+                populacao: document.getElementById('populacao').value,
+                peso_colhido: document.getElementById('peso_colhido').value,
+                data_ultima_visita: document.getElementById('data_ultima_visita').value,
+                data_proxima_visita: document.getElementById('data_proxima_visita').value,
+                historico_visitas: document.getElementById('historico_visitas').value,
+                anotacoes: document.getElementById('anotacoes').value
+            };
+
+            const mudancas = [];
+            
+            // Comparar cada campo
+            Object.keys(dadosOriginais).forEach(key => {
+                if (dadosOriginais[key] !== dadosAtuais[key]) {
+                    let nomeAmigavel = {
+                        'nome': 'Nome',
+                        'area_hectares': 'Área (hectares)',
+                        'data_plantio': 'Data de Plantio',
+                        'data_colheita': 'Data de Colheita',
+                        'variedade_plantada': 'Variedade',
+                        'populacao': 'População',
+                        'peso_colhido': 'Peso Colhido',
+                        'data_ultima_visita': 'Última Visita',
+                        'data_proxima_visita': 'Próxima Visita',
+                        'historico_visitas': 'Histórico de Visitas',
+                        'anotacoes': 'Anotações'
+                    }[key];
+                    
+                    mudancas.push({
+                        campo: nomeAmigavel,
+                        anterior: dadosOriginais[key] || 'Vazio',
+                        novo: dadosAtuais[key] || 'Vazio'
+                    });
+                }
+            });
+
+            // Mostrar preview das mudanças
+            const previewDiv = document.getElementById('changesPreview');
+            const contentDiv = document.getElementById('changesContent');
+            
+            if (mudancas.length > 0) {
+                let html = '';
+                mudancas.forEach(mudanca => {
+                    html += `
+                        <div class="change-item">
+                            <span class="change-label">${mudanca.campo}:</span>
+                            <span class="change-value">
+                                <span class="change-old">${mudanca.anterior}</span>
+                                <span class="change-new">${mudanca.novo}</span>
+                            </span>
+                        </div>
+                    `;
+                });
+                contentDiv.innerHTML = html;
+                previewDiv.style.display = 'block';
+            } else {
+                previewDiv.style.display = 'none';
+            }
+        }
+
+        // Event listeners para detectar mudanças
+        document.getElementById('nome').addEventListener('input', detectarMudancas);
+        document.getElementById('area_hectares').addEventListener('input', detectarMudancas);
+        document.getElementById('data_plantio').addEventListener('change', detectarMudancas);
+        document.getElementById('data_colheita').addEventListener('change', detectarMudancas);
+        document.getElementById('variedade_plantada').addEventListener('input', detectarMudancas);
+        document.getElementById('populacao').addEventListener('input', detectarMudancas);
+        document.getElementById('peso_colhido').addEventListener('input', detectarMudancas);
+        document.getElementById('data_ultima_visita').addEventListener('change', detectarMudancas);
+        document.getElementById('data_proxima_visita').addEventListener('change', detectarMudancas);
+        document.getElementById('historico_visitas').addEventListener('input', detectarMudancas);
+        document.getElementById('anotacoes').addEventListener('input', detectarMudancas);
+
+        // Função cancelar
+        function cancelarEdicao() {
+            if (document.getElementById('changesPreview').style.display === 'block') {
+                if (confirm('Tem certeza que deseja cancelar? As alterações não salvas serão perdidas.')) {
+                    window.history.back();
+                }
+            } else {
+                window.history.back();
+            }
+        }
+
+        // Função confirmar exclusão
+        function confirmarExclusao() {
+            const nomeTalhao = '{{ talhao.nome }}';
+            if (confirm(`Tem certeza que deseja EXCLUIR o talhão "${nomeTalhao}"?\n\nTodos os dados relacionados serão perdidos permanentemente!\n\nEsta ação NÃO pode ser desfeita!`)) {
+                window.location.href = '{% url "excluir_talhao" talhao.id %}';
+            }
+        }
+
+        // Validação do formulário
+        document.getElementById('editTalhaoForm').addEventListener('submit', function(e) {
+            const nome = document.getElementById('nome').value.trim();
+            const area = document.getElementById('area_hectares').value;
+            const dataPlantio = document.getElementById('data_plantio').value;
+            const variedade = document.getElementById('variedade_plantada').value.trim();
+            const populacao = document.getElementById('populacao').value;
+            
+            if (!nome || !area || !dataPlantio || !variedade || !populacao) {
+                e.preventDefault();
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return false;
+            }
+            
+            if (parseFloat(area) <= 0) {
+                e.preventDefault();
+                alert('A área do talhão deve ser maior que zero.');
+                return false;
+            }
+            
+            if (parseInt(populacao) <= 0) {
+                e.preventDefault();
+                alert('A população deve ser maior que zero.');
+                return false;
+            }
+            
+            // Verificar se há mudanças
+            const previewDiv = document.getElementById('changesPreview');
+            if (previewDiv.style.display === 'none' || previewDiv.style.display === '') {
+                e.preventDefault();
+                alert('Nenhuma alteração foi detectada.');
+                return false;
+            }
+            
+            // Feedback visual
+            const submitBtn = this.querySelector('.btn-primary');
+            submitBtn.innerHTML = '<span>⏳</span> Salvando...';
+            submitBtn.disabled = true;
+            
+            // Desabilitar outros botões
+            this.querySelectorAll('.btn').forEach(btn => {
+                if (btn !== submitBtn) btn.disabled = true;
+            });
+        });
+
+        // Auto-sugestão de população baseada na variedade
+        document.getElementById('variedade_plantada').addEventListener('blur', function() {
+            const variedade = this.value.toLowerCase();
+            const populacaoInput = document.getElementById('populacao');
+            
+            // Só sugerir se o campo estiver vazio
+            if (!populacaoInput.value) {
+                if (variedade.includes('milho')) {
+                    populacaoInput.value = '65000';
+                    populacaoInput.style.borderColor = '#059669';
+                } else if (variedade.includes('soja')) {
+                    populacaoInput.value = '280000';
+                    populacaoInput.style.borderColor = '#059669';
+                } else if (variedade.includes('algodão')) {
+                    populacaoInput.value = '120000';
+                    populacaoInput.style.borderColor = '#059669';
+                } else if (variedade.includes('feijão')) {
+                    populacaoInput.value = '200000';
+                    populacaoInput.style.borderColor = '#059669';
+                }
+                
+                // Detectar mudanças e atualizar cálculos
+                detectarMudancas();
+                atualizarCalculos();
+            }
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('PlantIA - Formulário de Edição de Talhão carregado');
+            
+            // Definir data máxima como hoje para plantio se não houver valor
+            const hoje = new Date().toISOString().split('T')[0];
+            const dataPlantioInput = document.getElementById('data_plantio');
+            if (!dataPlantioInput.value) {
+                dataPlantioInput.max = hoje;
+            }
+            
+            // Definir data mínima para próxima visita como hoje
+            document.getElementById('data_proxima_visita').min = hoje;
+            
+            // Calcular produtividade inicial se houver dados
+            atualizarCalculos();
+            
+            // Inicializar detecção de mudanças
+            detectarMudancas();
+            
+            // Foco no primeiro campo
+            document.getElementById('nome').focus();
+        });
+
+        // Validação em tempo real
+        document.getElementById('nome').addEventListener('input', function() {
+            if (this.value.length > 0) {
+                this.style.borderColor = '#059669';
+            } else {
+                this.style.borderColor = '#374151';
+            }
+        });
+
+        document.getElementById('area_hectares').addEventListener('input', function() {
+            const valor = parseFloat(this.value);
+            if (valor > 0) {
+                this.style.borderColor = '#059669';
+            } else {
+                this.style.borderColor = '#ef4444';
+            }
+        });
+
+        // Atalhos de teclado
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S para salvar
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                document.getElementById('editTalhaoForm').requestSubmit();
+            }
+            
+            // Escape para cancelar
+            if (e.key === 'Escape') {
+                cancelarEdicao();
+            }
+        });
+
+        // Avisar sobre mudanças não salvas ao sair da página
+        let mudancasPendentes = false;
+        
+        window.addEventListener('beforeunload', function(e) {
+            if (mudancasPendentes && document.getElementById('changesPreview').style.display === 'block') {
+                e.preventDefault();
+                e.returnValue = 'Você tem alterações não salvas. Tem certeza que deseja sair?';
+                return e.returnValue;
+            }
+        });
+
+        // Atualizar flag de mudanças pendentes
+        function atualizarFlagMudancas() {
+            mudancasPendentes = document.getElementById('changesPreview').style.display === 'block';
+        }
+
+        // Monitorar mudanças para o flag
+        const observer = new MutationObserver(atualizarFlagMudancas);
+        observer.observe(document.getElementById('changesPreview'), {
+            attributes: true,
+            attributeFilter: ['style']
+        });
+    </script>
+</body>
+</html>

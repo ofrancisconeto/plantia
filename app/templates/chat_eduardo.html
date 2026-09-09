@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Chat com Seu Eduardo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(75, 85, 99, 0.8);
+        }
+
+        .back-btn::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .eduardo-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .eduardo-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .eduardo-details h2 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .eduardo-status {
+            font-size: 12px;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-header {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-header:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        /* Chat Container */
+        .chat-container {
+            display: flex;
+            height: calc(100vh - 80px);
+            margin-top: 80px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: rgba(31, 41, 55, 0.8);
+            border-right: 1px solid #374151;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .new-chat-btn:hover {
+            background: #047857;
+        }
+
+        .eduardo-intro {
+            padding: 20px;
+            background: rgba(5, 150, 105, 0.1);
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            border-radius: 12px;
+            margin: 20px;
+        }
+
+        .intro-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 8px;
+        }
+
+        .intro-text {
+            font-size: 14px;
+            color: #d1d5db;
+            line-height: 1.5;
+        }
+
+        .context-info {
+            padding: 20px;
+            margin: 20px;
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 12px;
+            border: 1px solid #374151;
+        }
+
+        .context-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .context-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #374151;
+        }
+
+        .context-item:last-child {
+            border-bottom: none;
+        }
+
+        .context-label {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .context-value {
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(17, 24, 39, 0.3);
+        }
+
+        .messages-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 80%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.eduardo {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: #059669;
+            color: white;
+        }
+
+        .message.eduardo .message-avatar {
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+        }
+
+        .message-content {
+            background: rgba(31, 41, 55, 0.8);
+            padding: 12px 16px;
+            border-radius: 16px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .message.user .message-content {
+            background: #059669;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.eduardo .message-content {
+            background: rgba(31, 41, 55, 0.9);
+            border-bottom-left-radius: 4px;
+            border: 1px solid #374151;
+        }
+
+        .message-text {
+            color: #ffffff;
+            line-height: 1.5;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: right;
+        }
+
+        .message.eduardo .message-time {
+            color: #9ca3af;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .message.eduardo:hover .message-actions {
+            opacity: 1;
+        }
+
+        .feedback-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            padding: 4px;
+        }
+
+        .feedback-btn:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .feedback-btn.active {
+            opacity: 1;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            background: rgba(31, 41, 55, 0.9);
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #374151;
+            align-self: flex-start;
+            max-width: 80px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingAnimation {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #374151;
+            background: rgba(31, 41, 55, 0.8);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .message-input {
+            width: 100%;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid #374151;
+            border-radius: 20px;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 12px 50px 12px 16px;
+            resize: none;
+            min-height: 44px;
+            max-height: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .message-input::placeholder {
+            color: #6b7280;
+        }
+
+        .send-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background: #047857;
+            transform: scale(1.1);
+        }
+
+        .send-btn:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Welcome Message */
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+        }
+
+        .welcome-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .welcome-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .chat-container {
+                height: calc(100vh - 60px);
+                margin-top: 60px;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .eduardo-info h2 {
+                font-size: 16px;
+            }
+            
+            .messages-container {
+                padding: 10px;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: rgba(17, 24, 39, 0.3);
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(5, 150, 105, 0.3);
+            border-radius: 3px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(5, 150, 105, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'index' %}" class="back-btn">Voltar</a>
+                <div class="eduardo-info">
+                    <div class="eduardo-avatar">🤠</div>
+                    <div class="eduardo-details">
+                        <h2>Seu Eduardo</h2>
+                        <div class="eduardo-status">
+                            <div class="status-dot"></div>
+                            Online • 30+ anos de experiência
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-header" onclick="novaConversa()">
+                    🆕 Nova Conversa
+                </button>
+                <a href="{% url 'historico_conversas' %}" class="btn-header">
+                    📋 Histórico
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title">Chat com Seu Eduardo</h3>
+                <button class="new-chat-btn" onclick="novaConversa()">
+                    ➕ Nova Conversa
+                </button>
+            </div>
+
+            <div class="eduardo-intro">
+                <h4 class="intro-title">👋 Oi, eu sou o Eduardo!</h4>
+                <p class="intro-text">
+                    Tenho mais de 30 anos trabalhando no agro. 
+                    Qualquer dúvida sobre suas fazendas, pragas, 
+                    culturas ou manejo, pode perguntar que eu te ajudo!
+                </p>
+            </div>
+
+            {% if contexto_usuario.fazendas %}
+            <div class="context-info">
+                <h4 class="context-title">🏡 Suas Fazendas</h4>
+                {% for fazenda in contexto_usuario.fazendas %}
+                <div class="context-item">
+                    <span class="context-label">{{ fazenda.nome }}</span>
+                    <span class="context-value">{{ fazenda.hectares }}ha {{ fazenda.cultura }}</span>
+                </div>
+                {% endfor %}
+                <div class="context-item">
+                    <span class="context-label">Localização</span>
+                    <span class="context-value">{{ contexto_usuario.cidade }}, {{ contexto_usuario.estado }}</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="messages-container" id="messagesContainer">
+                {% if mensagens %}
+                    {% for mensagem in mensagens %}
+                        <div class="message {{ mensagem.tipo }}" data-message-id="{{ mensagem.id }}">
+                            <div class="message-avatar">
+                                {% if mensagem.tipo == 'usuario' %}
+                                    {{ user.username|first|upper }}
+                                {% elif mensagem.tipo == 'eduardo' %}
+                                    🤠
+                                {% else %}
+                                    ⚠️
+                                {% endif %}
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">{{ mensagem.conteudo|linebreaks }}</div>
+                                <div class="message-time">{{ mensagem.formato_timestamp }}</div>
+                                {% if mensagem.tipo == 'eduardo' %}
+                                    <div class="message-actions">
+                                        <button class="feedback-btn" onclick="darFeedback({{ mensagem.id }}, 'like')" title="Gostei">
+                                            👍
+                                        </button>
+                                        <button class="feedback-btn" onclick="darFeedback({{ mensagem.id }}, 'dislike')" title="Não gostei">
+                                            👎
+                                        </button>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="welcome-message">
+                        <div class="welcome-icon">🤠</div>
+                        <h3 class="welcome-title">Olá! Sou o Seu Eduardo</h3>
+                        <p class="welcome-text">
+                            Pronto para te ajudar com qualquer dúvida sobre agricultura!<br>
+                            Pode perguntar sobre suas fazendas, culturas, pragas, manejo, época de plantio... 
+                            qualquer coisa do agro eu te dou uma mão! 🌱
+                        </p>
+                    </div>
+                {% endif %}
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            class="message-input" 
+                            placeholder="Digite sua pergunta para o Seu Eduardo..."
+                            rows="1"
+                        ></textarea>
+                    </div>
+                    <button id="sendBtn" class="send-btn" onclick="enviarMensagem()">
+                        ➤
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configurações
+        const CSRF_TOKEN = '{{ csrf_token }}';
+        let enviandoMensagem = false;
+
+        // Elementos DOM
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🤠 Chat com Seu Eduardo carregado!');
+            messageInput.focus();
+            scrollToBottom();
+            
+            // Auto-resize do textarea
+            messageInput.addEventListener('input', autoResize);
+            
+            // Enter para enviar (Shift+Enter para quebra de linha)
+            messageInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    enviarMensagem();
+                }
+            });
+        });
+
+        // Auto-resize do textarea
+        function autoResize() {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + 'px';
+        }
+
+        // Enviar mensagem
+        async function enviarMensagem() {
+            const mensagem = messageInput.value.trim();
+            
+            if (!mensagem || enviandoMensagem) return;
+            
+            // Desabilitar input
+            enviandoMensagem = true;
+            messageInput.disabled = true;
+            sendBtn.disabled = true;
+            
+            // Adicionar mensagem do usuário
+            adicionarMensagem('user', mensagem, 'Agora');
+            
+            // Limpar input
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            
+            // Mostrar typing indicator
+            mostrarTypingIndicator();
+            
+            try {
+                const response = await fetch('{% url "enviar_mensagem_eduardo" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': CSRF_TOKEN
+                    },
+                    body: JSON.stringify({ mensagem: mensagem })
+                });
+                
+                const data = await response.json();
+                
+                // Esconder typing indicator
+                esconderTypingIndicator();
+                
+                if (data.success) {
+                    // Adicionar resposta do Seu Eduardo
+                    adicionarMensagem('eduardo', data.resposta, data.timestamp, data.tokens_usados);
+                    console.log(`🤖 Tokens usados: ${data.tokens_usados}, Tempo: ${data.tempo_resposta}s`);
+                } else {
+                    adicionarMensagem('sistema', `Erro: ${data.error}`, 'Agora');
+                }
+                
+            } catch (error) {
+                console.error('Erro na requisição:', error);
+                esconderTypingIndicator();
+                adicionarMensagem('sistema', 'Erro de conexão. Tente novamente.', 'Agora');
+            }
+            
+            // Reabilitar input
+            enviandoMensagem = false;
+            messageInput.disabled = false;
+            sendBtn.disabled = false;
+            messageInput.focus();
+        }
+
+        // Adicionar mensagem ao chat
+        function adicionarMensagem(tipo, conteudo, timestamp, tokens = null) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${tipo}`;
+            
+            let avatar = '';
+            if (tipo === 'user') avatar = '{{ user.username|first|upper }}';
+            else if (tipo === 'eduardo') avatar = '🤠';
+            else avatar = '⚠️';
+            
+            let feedbackActions = '';
+            if (tipo === 'eduardo') {
+                feedbackActions = `
+                    <div class="message-actions">
+                        <button class="feedback-btn" onclick="darFeedback(null, 'like')" title="Gostei">👍</button>
+                        <button class="feedback-btn" onclick="darFeedback(null, 'dislike')" title="Não gostei">👎</button>
+                    </div>
+                `;
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    <div class="message-text">${conteudo.replace(/\n/g, '<br>')}</div>
+                    <div class="message-time">${timestamp}</div>
+                    ${feedbackActions}
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // Mostrar typing indicator
+        function mostrarTypingIndicator() {
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+        }
+
+        // Esconder typing indicator
+        function esconderTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+
+        // Scroll para o final
+        function scrollToBottom() {
+            setTimeout(() => {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 100);
+        }
+
+        // Nova conversa
+        async function novaConversa() {
+            if (confirm('Iniciar uma nova conversa? A conversa atual será salva no histórico.')) {
+                try {
+                    const response = await fetch('{% url "nova_conversa_eduardo" %}', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': CSRF_TOKEN
+                        }
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        location.reload();
+                    }
+                } catch (error) {
+                    console.error('Erro ao criar nova conversa:', error);
+                }
+            }
+        }
+
+        // Dar feedback
+        async function darFeedback(mensagemId, avaliacao) {
+            try {
+                const response = await fetch('{% url "feedback_mensagem" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': CSRF_TOKEN
+                    },
+                    body: JSON.stringify({
+                        mensagem_id: mensagemId,
+                        avaliacao: avaliacao
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Feedback visual
+                    const emoji = avaliacao === 'like' ? '👍' : '👎';
+                    console.log(`${emoji} Feedback enviado!`);
+                }
+                
+            } catch (error) {
+                console.error('Erro ao enviar feedback:', error);
+            }
+        }
+    </script>
+</body>
+</html>
